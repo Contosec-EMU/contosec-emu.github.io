@@ -291,6 +291,14 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   line-height: 1.5;
   text-align: center;
 }
+.presentation-frame img {
+  max-width: 760px;
+  margin: 0 auto;
+  border: 1px solid var(--hair);
+}
+.presentation-frame figcaption a {
+  color: inherit;
+}
 .sources {
   margin-top: 56px;
   padding-top: 28px;
@@ -397,7 +405,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <p>The framework becomes agentic when it can observe those results and change its plan while it works. That is different from a chatbot generating a command or recommending the next step to a human.</p>
 
-      <p>That does not make an AOF an all-powerful autonomous hacker. It still needs something it can use: an exposed service, a vulnerable application, a weak password, a leaked secret, a poorly protected recovery flow, or permissions that allow it to go farther than they should. The attack paths are familiar. The uncomfortable difference is that the framework can work those paths with a level of persistence that is difficult for a human team to match.</p>
+      <p>An AOF still needs something it can use: an exposed service, a vulnerable application, a weak password, a leaked secret, a poorly protected recovery flow, or permissions that allow it to go farther than they should. The attack paths are familiar. The pace and persistence are not. A framework can keep working those paths long after a human operator would have stopped, switched tasks, or gone home.</p>
 
       <p>Give it a goal and it can keep going 24 hours a day. It does not get tired, move to another incident, or wait for the next shift. It can retry variations of the same technique, launch parallel workers, and change direction as soon as new information appears. It may fail many times, but failure is cheap when another attempt can begin seconds later.</p>
 
@@ -443,6 +451,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
       <p>Blue agents handle defensive work in the SOC. They can triage alerts, investigate attacks, process threat intelligence, and help author detections. Microsoft says the Triage Agent now covers about 80 percent of the alert volume in a typical Defender queue, based on its analysis of roughly eight million alerts. That is an aggregate coverage figure, not a promise that every customer will see the same number, but it shows the kind of scale Microsoft is targeting.</p>
 
       <p>Green agents focus on reducing exposure. They prioritize the risks that matter, recommend remediation, and can coordinate work such as targeted protection or patching while IT remains in control of deployment. The real value comes from the playbook connecting all three roles. A red agent can validate a weakness, a green agent can recommend a WAF rule or another mitigation, and a blue agent can use the same evidence to improve detection. The context moves with the work instead of being copied manually between separate queues.</p>
+
+      <figure class="diagram presentation-frame">
+        <img src="perception-agents-ignite.png" loading="lazy" alt="Microsoft Ignite presentation slide introducing the red, blue, and green agent roles in Microsoft Perception.">
+        <figcaption>Microsoft's red, blue, and green agent model as presented during <a href="https://ignite.microsoft.com/en-US/sessions/1787856622200001ENO2-1791588069949001CZuI?source=sessions">Project Perception Roadmap: New Capabilities, Use Cases &amp; What's Next</a> at Microsoft Ignite 2026. Screenshot from the official session recording.</figcaption>
+      </figure>
 
       <figure class="diagram">
         <img src="perception-agent-loop.svg" width="1160" height="760" loading="lazy" alt="Diagram showing Microsoft Perception coordinating red, blue, and green security agents through a shared playbook under security-team scope, policy, and approval.">

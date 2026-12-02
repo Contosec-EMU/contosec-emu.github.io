@@ -5,11 +5,14 @@
     <style>
       :root { color-scheme: light dark; }
       .bg { fill: #f7f4ee; }
+      .card { fill: #fffdf9; stroke: #c8c2b9; }
+      .accent { fill: #edf4ff; stroke: #2f6feb; }
       .ink { fill: #25231f; }
       .muted { fill: #635f58; }
       .line { fill: none; stroke: #77716a; stroke-width: 2; marker-end: url(#arrow); }
       .dash { stroke-dasharray: 8 7; }
-      .box { stroke-width: 2; rx: 12; }
+      .box { stroke-width: 1.5; rx: 7; }
+      .role { stroke-width: 1.5; rx: 7; }
       .title { font: 600 27px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; }
       .label { font: 700 17px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; letter-spacing: .5px; }
       .sub { font: 400 13px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; }
@@ -17,58 +20,34 @@
       .note { font: italic 13px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; }
       @media (prefers-color-scheme: dark) {
         .bg { fill: #201e1b; }
+        .card { fill: #292622; stroke: #5e5952; }
+        .accent { fill: #182b47; stroke: #78a9ff; }
         .ink { fill: #f0ede7; }
         .muted { fill: #b7b0a7; }
         .line { stroke: #aaa39b; }
       }
     </style>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="#77716a"/>
-    </marker>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#77716a"/></marker>
   </defs>
   <rect class="bg" width="1160" height="760" rx="8"/>
   <text class="title ink" x="580" y="55">Microsoft Perception coordinates a defensive team of agents</text>
-
-  <rect class="box" x="350" y="95" width="460" height="80" fill="#efefef" stroke="#6b6864"/>
+  <rect class="box card" x="350" y="95" width="460" height="80"/>
   <text class="label ink" x="580" y="126">SECURITY SIGNALS AND CONTROLS</text>
   <text class="sub muted" x="580" y="151">Defender, Entra, Purview, Azure, and third-party data</text>
-
-  <path class="line" d="M470 175 V225 H195 V270"/>
-  <path class="line" d="M580 175 V270"/>
-  <path class="line" d="M690 175 V225 H965 V270"/>
-
-  <rect class="box" x="75" y="270" width="240" height="100" fill="#f3d9d7" stroke="#a95450"/>
-  <text class="label ink" x="195" y="312">RED AGENTS</text>
-  <text class="sub muted" x="195" y="339">find and validate attack paths</text>
-
-  <rect class="box" x="460" y="270" width="240" height="100" fill="#dce9f8" stroke="#6684ad"/>
-  <text class="label ink" x="580" y="312">BLUE AGENTS</text>
-  <text class="sub muted" x="580" y="339">triage, investigate, and detect</text>
-
-  <rect class="box" x="845" y="270" width="240" height="100" fill="#dcebd8" stroke="#719a5d"/>
-  <text class="label ink" x="965" y="312">GREEN AGENTS</text>
-  <text class="sub muted" x="965" y="339">prioritize and coordinate remediation</text>
-
-  <path class="line" d="M195 370 V430 H465"/>
-  <path class="line" d="M580 370 V460"/>
-  <path class="line" d="M965 370 V430 H695"/>
-
-  <text class="edge muted" x="330" y="419">validated findings</text>
-  <text class="edge muted" x="580" y="410">investigation context</text>
-  <text class="edge muted" x="830" y="419">remediation options</text>
-
-  <rect class="box" x="405" y="460" width="350" height="100" fill="#eadff0" stroke="#8a6c99"/>
-  <text class="label ink" x="580" y="502">PERCEPTION PLAYBOOK</text>
-  <text class="sub muted" x="580" y="529">passes evidence and context between agents</text>
-
-  <path class="line" d="M580 560 V630"/>
-  <path class="line dash" d="M755 680 H825 V510 H755"/>
-  <text class="edge muted" x="630" y="602">review + approve</text>
-  <text class="edge muted" x="845" y="594" transform="rotate(-90 845 594)">scope + priorities</text>
-
+  <path class="line" d="M470 175 V225 H195 V270"/><path class="line" d="M580 175 V270"/><path class="line" d="M690 175 V225 H965 V270"/>
+  <rect class="role card" x="75" y="270" width="240" height="100"/><rect x="75" y="270" width="10" height="100" rx="5" fill="#c94f4f"/>
+  <text class="label ink" x="195" y="312">RED AGENTS</text><text class="sub muted" x="195" y="339">find and validate attack paths</text>
+  <rect class="role card" x="460" y="270" width="240" height="100"/><rect x="460" y="270" width="10" height="100" rx="5" fill="#2f6feb"/>
+  <text class="label ink" x="580" y="312">BLUE AGENTS</text><text class="sub muted" x="580" y="339">triage, investigate, and detect</text>
+  <rect class="role card" x="845" y="270" width="240" height="100"/><rect x="845" y="270" width="10" height="100" rx="5" fill="#42855b"/>
+  <text class="label ink" x="965" y="312">GREEN AGENTS</text><text class="sub muted" x="965" y="339">prioritize and coordinate remediation</text>
+  <path class="line" d="M195 370 V430 H465"/><path class="line" d="M580 370 V460"/><path class="line" d="M965 370 V430 H695"/>
+  <text class="edge muted" x="330" y="419">validated findings</text><text class="edge muted" x="580" y="410">investigation context</text><text class="edge muted" x="830" y="419">remediation options</text>
+  <rect class="box accent" x="405" y="460" width="350" height="100"/>
+  <text class="label ink" x="580" y="502">PERCEPTION PLAYBOOK</text><text class="sub muted" x="580" y="529">passes evidence and context between agents</text>
+  <path class="line" d="M580 560 V630"/><path class="line dash" d="M755 680 H825 V510 H755"/>
+  <text class="edge muted" x="630" y="602">review + approve</text><text class="edge muted" x="845" y="594" transform="rotate(-90 845 594)">scope + priorities</text>
   <text class="note muted" x="580" y="602">Agent identity | RBAC | approved targets | audit logs | human approval</text>
-
-  <rect class="box" x="405" y="630" width="350" height="90" fill="#f6e8bb" stroke="#b8993f"/>
-  <text class="label ink" x="580" y="670">SECURITY TEAM</text>
-  <text class="sub muted" x="580" y="697">sets objectives, scope, policy, and approvals</text>
+  <rect class="box card" x="405" y="630" width="350" height="90"/>
+  <text class="label ink" x="580" y="670">SECURITY TEAM</text><text class="sub muted" x="580" y="697">sets objectives, scope, policy, and approvals</text>
 </svg>
