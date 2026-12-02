@@ -270,18 +270,122 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .article a:hover { opacity: 0.75; }
 .article strong { color: var(--ink); font-weight: 600; }
 
+.flow-diagram {
+  --fd-card-bg: var(--bg-elev);
+  --fd-card-border: var(--hairline);
+  --fd-text: var(--ink);
+  --fd-text-soft: var(--ink-soft);
+  --fd-muted: var(--muted);
+  --fd-line: var(--muted);
+  --fd-accent: var(--accent);
+  --fd-accent-soft: var(--accent-soft);
+  --fd-danger: oklch(0.54 0.18 25);
+  --fd-danger-soft: oklch(0.54 0.18 25 / 0.1);
+  --fd-zone-bg: color-mix(in oklch, var(--accent) 5%, var(--bg-elev));
+  margin: 28px 0 36px;
+  padding: 28px 22px 18px;
+  background: var(--bg-sunk);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.flow-diagram svg,
+.flow-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 720px;
+  margin: 0 auto;
+  font-family: var(--font);
+}
+.flow-diagram figcaption {
+  max-width: 60ch;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.55;
+  text-align: center;
+}
+.flow-diagram text { font-family: var(--font); }
+.fd-node rect {
+  fill: var(--fd-card-bg);
+  stroke: var(--fd-card-border);
+  stroke-width: 1.2;
+}
+.fd-node-accent rect {
+  fill: var(--fd-accent-soft);
+  stroke: var(--fd-accent);
+  stroke-width: 1.5;
+}
+.fd-node-danger rect {
+  fill: var(--fd-danger-soft);
+  stroke: var(--fd-danger);
+  stroke-width: 1.5;
+}
+.fd-node-ghost rect {
+  fill: none;
+  stroke: var(--fd-card-border);
+  stroke-width: 1.3;
+  stroke-dasharray: 3 4;
+  opacity: 0.8;
+}
+.fd-zone rect {
+  fill: var(--fd-zone-bg);
+  stroke: var(--fd-accent);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+.fd-title { fill: var(--fd-text); font-size: 14px; font-weight: 600; }
+.fd-title-accent { fill: var(--fd-accent); font-size: 14px; font-weight: 700; }
+.fd-sub { fill: var(--fd-text-soft); font-size: 11px; }
+.fd-note { fill: var(--fd-text-soft); font-size: 11px; font-style: italic; }
+.fd-eyebrow,
+.fd-eyebrow-accent,
+.fd-eyebrow-danger,
+.fd-edge-label,
+.fd-edge-label-danger {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.fd-eyebrow { fill: var(--fd-muted); }
+.fd-eyebrow-accent { fill: var(--fd-accent); }
+.fd-eyebrow-danger,
+.fd-edge-label-danger { fill: var(--fd-danger); }
+.fd-edge-label { fill: var(--fd-muted); }
+.fd-edges line,
+.fd-edges path {
+  fill: none;
+  stroke: var(--fd-line);
+  stroke-width: 1.4;
+}
+.fd-edges .fd-edge-accent { stroke: var(--fd-accent); stroke-width: 1.6; }
+.fd-edges .fd-edge-danger { stroke: var(--fd-danger); stroke-width: 1.6; }
+.fd-edges .fd-edge-dashed { stroke-dasharray: 6 4; }
+.fd-point { fill: var(--fd-card-bg); stroke-width: 2; }
+.fd-point-danger { stroke: var(--fd-danger); }
+.fd-point-accent { stroke: var(--fd-accent); }
+.fd-wait {
+  fill: var(--fd-card-bg);
+  stroke: var(--fd-card-border);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+.fd-wait-mark { fill: var(--fd-muted); font-size: 14px; font-weight: 700; }
+.fd-role-red { fill: oklch(0.54 0.18 25); }
+.fd-role-blue { fill: oklch(0.55 0.18 245); }
+.fd-role-green { fill: oklch(0.52 0.13 150); }
+.fd-role-text { fill: var(--bg); font-size: 10px; font-weight: 700; }
 .diagram {
-  width: min(980px, calc(100vw - 40px));
-  margin: 38px 0 44px 50%;
-  transform: translateX(-50%);
+  margin: 28px 0 36px;
 }
 .diagram img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--hairline);
   border-radius: 8px;
-  background: var(--bg-elev);
 }
 .diagram figcaption {
   max-width: 760px;
@@ -294,7 +398,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .presentation-frame img {
   max-width: 760px;
   margin: 0 auto;
-  border: 1px solid var(--hair);
+  border: 1px solid var(--hairline);
 }
 .presentation-frame figcaption a {
   color: inherit;
@@ -327,7 +431,10 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   .article { padding-top: 32px; }
   .article h2 { margin-top: 40px; font-size: 23px; }
   .article p, .article li { font-size: 16px; }
-  .diagram { width: calc(100vw - 24px); margin-top: 30px; margin-bottom: 36px; }
+  .flow-diagram { padding: 18px 12px 14px; }
+  .flow-diagram svg { width: 600px; max-width: none; }
+  .flow-diagram figcaption { font-size: 13px; }
+  .diagram { margin-top: 30px; margin-bottom: 36px; }
   .site-footer { flex-direction: column; }
 }
 @media print {
@@ -335,7 +442,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   body { background: white; color: black; }
   .shell { max-width: none; padding: 0; }
   .article-header, .article { max-width: none; }
-  .diagram { width: 100%; margin-left: 0; transform: none; break-inside: avoid; }
+  .diagram, .flow-diagram { break-inside: avoid; }
 }
 </style>
 </head>
@@ -398,8 +505,60 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <p>If one technique fails, the framework can adjust the request, use another tool, or try a different path. If it gets access, it can immediately move to the next stage. The loop continues until the objective is met or the operator's configured limits are reached.</p>
 
-      <figure class="diagram">
-        <img src="aof-operating-loop.svg" width="1160" height="720" loading="lazy" alt="Flow diagram showing an operator setting an objective, a planner assigning work to agents, agents acting on a target, and results returning through shared knowledge for replanning.">
+      <figure class="flow-diagram" aria-label="An operator gives an Agentic Offensive Framework an objective. The framework plans, assigns work, acts on the target, updates shared knowledge, and replans.">
+        <svg viewBox="0 0 720 300" role="img" aria-label="An operator supplies an objective and scope. Inside the AOF, a planner assigns work to parallel agents, which act on the target. Results update shared knowledge and return to the planner for another attempt or a final report." preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <marker id="aof-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/>
+            </marker>
+          </defs>
+          <text class="fd-eyebrow" x="10" y="46">Human direction</text>
+          <g class="fd-node">
+            <rect x="10" y="58" width="132" height="58" rx="7"/>
+            <text class="fd-title" x="24" y="83">Operator</text>
+            <text class="fd-sub" x="24" y="101">objective + scope</text>
+          </g>
+          <g class="fd-zone">
+            <rect x="180" y="24" width="530" height="242" rx="9"/>
+          </g>
+          <text class="fd-eyebrow-accent" x="196" y="48">Agentic Offensive Framework</text>
+          <g class="fd-edges">
+            <line class="fd-edge-accent" x1="142" y1="87" x2="214" y2="87" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-accent" x1="346" y1="87" x2="386" y2="87" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-danger" x1="530" y1="87" x2="562" y2="87" marker-end="url(#aof-head)"/>
+            <path class="fd-edge-danger" d="M626,116 V190 H530" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-accent" x1="386" y1="219" x2="342" y2="219" marker-end="url(#aof-head)"/>
+            <path class="fd-edge-accent fd-edge-dashed" d="M276,190 V148 H280 V116" marker-end="url(#aof-head)"/>
+          </g>
+          <g class="fd-node-accent">
+            <rect x="214" y="58" width="132" height="58" rx="7"/>
+            <text class="fd-title-accent" x="228" y="83">Plan</text>
+            <text class="fd-sub" x="228" y="101">choose next steps</text>
+          </g>
+          <g class="fd-node-danger">
+            <rect x="386" y="58" width="144" height="58" rx="7"/>
+            <text class="fd-title" x="400" y="83">Parallel agents</text>
+            <text class="fd-sub" x="400" y="101">run tools + actions</text>
+          </g>
+          <g class="fd-node-danger">
+            <rect x="562" y="58" width="128" height="58" rx="7"/>
+            <text class="fd-title" x="576" y="83">Target</text>
+            <text class="fd-sub" x="576" y="101">apps · identity · cloud</text>
+          </g>
+          <g class="fd-node-accent">
+            <rect x="386" y="190" width="144" height="58" rx="7"/>
+            <text class="fd-title-accent" x="400" y="215">Shared knowledge</text>
+            <text class="fd-sub" x="400" y="233">findings · paths · context</text>
+          </g>
+          <g class="fd-node-ghost">
+            <rect x="210" y="190" width="132" height="58" rx="7"/>
+            <text class="fd-title" x="224" y="215">Evaluate</text>
+            <text class="fd-sub" x="224" y="233">report or replan</text>
+          </g>
+          <text class="fd-edge-label-danger" x="626" y="155" text-anchor="middle">results</text>
+          <text class="fd-edge-label" x="364" y="208" text-anchor="middle">context</text>
+          <text class="fd-note" x="454" y="285" text-anchor="middle">The loop continues until the objective is met or a configured limit is reached.</text>
+        </svg>
         <figcaption>Figure 1. An AOF observes results, updates shared knowledge, and replans until the objective is reached or its limits are met.</figcaption>
       </figure>
 
@@ -433,8 +592,57 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <p>An agentic attacker can test a credential, discover a cloud permission, query another system, and begin exploring the next path before an analyst has finished opening the first alert. It can run those actions in parallel and keep doing it after business hours. Traditional controls still matter, but the defensive workflow connecting them cannot remain entirely manual.</p>
 
-      <figure class="diagram">
-        <img src="attacker-defender-velocity.svg" width="1160" height="700" loading="lazy" alt="Two-lane diagram comparing an agentic attacker moving between attack stages in seconds with a traditional defender moving through queues and handoffs over minutes or hours.">
+      <figure class="flow-diagram" aria-label="An agentic attacker moves continuously between attack stages while a traditional defender pauses for queues, handoffs, and approval.">
+        <svg viewBox="0 0 720 290" role="img" aria-label="Two parallel timelines. The agentic attacker moves continuously through reconnaissance, access, exploitation, movement, and persistence. The traditional defender pauses between alert, triage, investigation, approval, and containment." preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <marker id="velocity-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/>
+            </marker>
+          </defs>
+          <text class="fd-eyebrow-danger" x="10" y="32">Agentic attacker</text>
+          <text class="fd-edge-label-danger" x="710" y="32" text-anchor="end">seconds · parallel · continuous</text>
+          <g class="fd-edges">
+            <line class="fd-edge-danger" x1="44" y1="78" x2="690" y2="78" marker-end="url(#velocity-head)"/>
+          </g>
+          <g>
+            <circle class="fd-point fd-point-danger" cx="70" cy="78" r="7"/>
+            <circle class="fd-point fd-point-danger" cx="220" cy="78" r="7"/>
+            <circle class="fd-point fd-point-danger" cx="370" cy="78" r="7"/>
+            <circle class="fd-point fd-point-danger" cx="520" cy="78" r="7"/>
+            <circle class="fd-point fd-point-danger" cx="670" cy="78" r="7"/>
+            <text class="fd-title" x="70" y="108" text-anchor="middle">Recon</text>
+            <text class="fd-title" x="220" y="108" text-anchor="middle">Access</text>
+            <text class="fd-title" x="370" y="108" text-anchor="middle">Exploit</text>
+            <text class="fd-title" x="520" y="108" text-anchor="middle">Move</text>
+            <text class="fd-title" x="670" y="108" text-anchor="middle">Persist</text>
+          </g>
+          <text class="fd-eyebrow-accent" x="10" y="164">Traditional defender</text>
+          <text class="fd-edge-label" x="710" y="164" text-anchor="end">minutes or hours</text>
+          <g class="fd-edges">
+            <line class="fd-edge-accent" x1="44" y1="210" x2="690" y2="210" marker-end="url(#velocity-head)"/>
+          </g>
+          <g>
+            <circle class="fd-point fd-point-accent" cx="70" cy="210" r="7"/>
+            <circle class="fd-point fd-point-accent" cx="220" cy="210" r="7"/>
+            <circle class="fd-point fd-point-accent" cx="370" cy="210" r="7"/>
+            <circle class="fd-point fd-point-accent" cx="520" cy="210" r="7"/>
+            <circle class="fd-point fd-point-accent" cx="670" cy="210" r="7"/>
+            <rect class="fd-wait" x="126" y="194" width="38" height="32" rx="6"/>
+            <rect class="fd-wait" x="276" y="194" width="38" height="32" rx="6"/>
+            <rect class="fd-wait" x="426" y="194" width="38" height="32" rx="6"/>
+            <rect class="fd-wait" x="576" y="194" width="38" height="32" rx="6"/>
+            <text class="fd-wait-mark" x="145" y="215" text-anchor="middle">···</text>
+            <text class="fd-wait-mark" x="295" y="215" text-anchor="middle">···</text>
+            <text class="fd-wait-mark" x="445" y="215" text-anchor="middle">···</text>
+            <text class="fd-wait-mark" x="595" y="215" text-anchor="middle">···</text>
+            <text class="fd-title" x="70" y="244" text-anchor="middle">Alert</text>
+            <text class="fd-title" x="220" y="244" text-anchor="middle">Triage</text>
+            <text class="fd-title" x="370" y="244" text-anchor="middle">Investigate</text>
+            <text class="fd-title" x="520" y="244" text-anchor="middle">Approve</text>
+            <text class="fd-title" x="670" y="244" text-anchor="middle">Contain</text>
+            <text class="fd-note" x="370" y="278" text-anchor="middle">Queues and handoffs create the distance the attacker uses.</text>
+          </g>
+        </svg>
         <figcaption>Figure 2. The controls still work. The workflow connecting them must move faster.</figcaption>
       </figure>
 
@@ -455,11 +663,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
       <figure class="diagram presentation-frame">
         <img src="perception-agents-ignite.png" loading="lazy" alt="Microsoft Ignite presentation slide introducing the red, blue, and green agent roles in Microsoft Perception.">
         <figcaption>Microsoft's red, blue, and green agent model as presented during <a href="https://ignite.microsoft.com/en-US/sessions/1787856622200001ENO2-1791588069949001CZuI?source=sessions">Project Perception Roadmap: New Capabilities, Use Cases &amp; What's Next</a> at Microsoft Ignite 2026. Screenshot from the official session recording.</figcaption>
-      </figure>
-
-      <figure class="diagram">
-        <img src="perception-agent-loop.svg" width="1160" height="760" loading="lazy" alt="Diagram showing Microsoft Perception coordinating red, blue, and green security agents through a shared playbook under security-team scope, policy, and approval.">
-        <figcaption>Figure 3. Perception coordinates specialized agents while the security team retains control of scope, policy, and consequential actions.</figcaption>
       </figure>
 
       <p>In the Ignite session, Hari Pulapaka described the idea as giving every analyst a team of agents. I think that is a useful way to frame it. Perception is not there to replace the security team. It is there to carry the continuous work that does not scale through people alone, while leaving the objective, approval boundaries, and consequential decisions with humans.</p>
