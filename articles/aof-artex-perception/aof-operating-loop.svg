@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="720" viewBox="0 0 1160 720" role="img" aria-labelledby="title desc">
+  <title id="title">How an Agentic Offensive Framework works</title>
+  <desc id="desc">An operator defines an objective. A goals model and planner assign work to agents. Agents act on a target, store results in shared knowledge, and replan until the goal is reached.</desc>
+  <defs>
+    <style>
+      :root { color-scheme: light dark; }
+      .bg { fill: #f7f4ee; }
+      .ink { fill: #25231f; }
+      .muted { fill: #635f58; }
+      .line { fill: none; stroke: #77716a; stroke-width: 2; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 8 7; }
+      .box { stroke-width: 2; rx: 12; }
+      .label { font: 600 18px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; }
+      .sub { font: 400 14px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; }
+      .edge { font: 500 12px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; }
+      .title { font: 600 28px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; }
+      .note { font: italic 15px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; }
+      @media (prefers-color-scheme: dark) {
+        .bg { fill: #201e1b; }
+        .ink { fill: #f0ede7; }
+        .muted { fill: #b7b0a7; }
+        .line { stroke: #aaa39b; }
+      }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#77716a"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1160" height="720" rx="8"/>
+  <text class="title ink" x="580" y="58">How an Agentic Offensive Framework works</text>
+
+  <path class="line" d="M210 190 H270"/>
+  <path class="line" d="M450 190 H510"/>
+  <path class="line" d="M690 190 H750"/>
+  <path class="line" d="M930 190 H1010 V330"/>
+  <path class="line" d="M1010 410 V500 H710"/>
+  <path class="line" d="M520 500 H440"/>
+  <path class="line" d="M270 500 H210"/>
+  <path class="line dash" d="M355 450 V335 H600 V235"/>
+
+  <rect class="box" x="50" y="150" width="160" height="80" fill="#efefef" stroke="#6b6864"/>
+  <text class="label ink" x="130" y="183">Operator</text>
+  <text class="sub muted" x="130" y="208">objective + scope</text>
+
+  <rect class="box" x="270" y="150" width="180" height="80" fill="#eadff0" stroke="#8a6c99"/>
+  <text class="label ink" x="360" y="183">Goals model</text>
+  <text class="sub muted" x="360" y="208">breaks down the goal</text>
+
+  <rect class="box" x="510" y="150" width="180" height="80" fill="#dce9f8" stroke="#6684ad"/>
+  <text class="label ink" x="600" y="183">Planner agent</text>
+  <text class="sub muted" x="600" y="208">chooses next steps</text>
+
+  <rect class="box" x="750" y="150" width="180" height="80" fill="#f3d9d7" stroke="#a95450"/>
+  <text class="label ink" x="840" y="183">Worker agents</text>
+  <text class="sub muted" x="840" y="208">run tools in parallel</text>
+
+  <rect class="box" x="930" y="330" width="180" height="80" fill="#f6e8bb" stroke="#b8993f"/>
+  <text class="label ink" x="1020" y="363">Target</text>
+  <text class="sub muted" x="1020" y="388">apps, identities, cloud</text>
+
+  <rect class="box" x="520" y="460" width="190" height="80" fill="#dcebd8" stroke="#719a5d"/>
+  <text class="label ink" x="615" y="493">Shared knowledge</text>
+  <text class="sub muted" x="615" y="518">findings, paths, context</text>
+
+  <path d="M355 450 L440 500 L355 550 L270 500 Z" fill="#f6e8bb" stroke="#b8993f" stroke-width="2"/>
+  <text class="label ink" x="355" y="506">Goal reached?</text>
+
+  <rect class="box" x="50" y="460" width="160" height="80" fill="#dcebd8" stroke="#719a5d"/>
+  <text class="label ink" x="130" y="493">Report results</text>
+  <text class="sub muted" x="130" y="518">evidence + outcome</text>
+
+  <text class="edge muted" x="720" y="176">intents</text>
+  <text class="edge muted" x="970" y="268">actions</text>
+  <text class="edge muted" x="850" y="490">results</text>
+  <text class="edge muted" x="480" y="487">new context</text>
+  <text class="edge muted" x="240" y="487">yes</text>
+  <text class="edge muted" x="470" y="324">no: retry or replan</text>
+  <text class="note muted" x="580" y="645">The loop continues until the objective is met or configured limits are reached.</text>
+</svg>

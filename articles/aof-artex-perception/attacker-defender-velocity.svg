@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="700" viewBox="0 0 1160 700" role="img" aria-labelledby="title desc">
+  <title id="title">The attacker and defender velocity gap</title>
+  <desc id="desc">An agentic attacker moves between reconnaissance, access testing, exploitation, movement, and persistence in seconds. A traditional defender moves between alerts, triage, investigation, approval, and containment through queues and handoffs.</desc>
+  <defs>
+    <style>
+      :root { color-scheme: light dark; }
+      .bg { fill: #f7f4ee; }
+      .ink { fill: #25231f; }
+      .muted { fill: #635f58; }
+      .title { font: 600 28px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; }
+      .lane-label { font: 700 16px "IBM Plex Mono", Consolas, monospace; letter-spacing: 1px; }
+      .box-label { font: 600 16px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; }
+      .edge-label { font: 500 11px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; }
+      .note { font: italic 16px "IBM Plex Mono", Consolas, monospace; text-anchor: middle; }
+      .attack-line { stroke: #a95450; }
+      .defend-line { stroke: #6684ad; }
+      .arrow { fill: none; stroke-width: 2; marker-end: url(#arrow); }
+      @media (prefers-color-scheme: dark) {
+        .bg { fill: #201e1b; }
+        .ink { fill: #f0ede7; }
+        .muted { fill: #b7b0a7; }
+      }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#77716a"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1160" height="700" rx="8"/>
+  <text class="title ink" x="580" y="55">The problem is the time between steps</text>
+
+  <rect x="45" y="115" width="1070" height="205" rx="12" fill="#f3d9d7" stroke="#a95450" stroke-width="2"/>
+  <text class="lane-label ink" x="72" y="151">AGENTIC ATTACKER</text>
+  <line x1="210" y1="115" x2="210" y2="320" stroke="#a95450" stroke-width="2"/>
+  <path class="arrow attack-line" d="M335 220 H375"/>
+  <path class="arrow attack-line" d="M505 220 H545"/>
+  <path class="arrow attack-line" d="M675 220 H715"/>
+  <path class="arrow attack-line" d="M845 220 H885"/>
+  <g fill="#fffdf9" stroke="#a95450" stroke-width="2">
+    <rect x="225" y="185" width="110" height="70" rx="10"/>
+    <rect x="375" y="185" width="130" height="70" rx="10"/>
+    <rect x="545" y="185" width="130" height="70" rx="10"/>
+    <rect x="715" y="185" width="130" height="70" rx="10"/>
+    <rect x="885" y="185" width="130" height="70" rx="10"/>
+  </g>
+  <text class="box-label ink" x="280" y="226">Recon</text>
+  <text class="box-label ink" x="440" y="226">Test access</text>
+  <text class="box-label ink" x="610" y="226">Exploit</text>
+  <text class="box-label ink" x="780" y="226">Move</text>
+  <text class="box-label ink" x="950" y="226">Persist</text>
+  <text class="edge-label muted" x="355" y="208">seconds</text>
+  <text class="edge-label muted" x="525" y="208">seconds</text>
+  <text class="edge-label muted" x="695" y="208">seconds</text>
+  <text class="edge-label muted" x="865" y="208">seconds</text>
+
+  <rect x="45" y="380" width="1070" height="225" rx="12" fill="#dce9f8" stroke="#6684ad" stroke-width="2"/>
+  <text class="lane-label ink" x="72" y="416">TRADITIONAL DEFENDER</text>
+  <line x1="210" y1="380" x2="210" y2="605" stroke="#6684ad" stroke-width="2"/>
+  <path class="arrow defend-line" d="M335 500 H375"/>
+  <path class="arrow defend-line" d="M505 500 H545"/>
+  <path class="arrow defend-line" d="M675 500 H715"/>
+  <path class="arrow defend-line" d="M845 500 H885"/>
+  <g fill="#fffdf9" stroke="#6684ad" stroke-width="2">
+    <rect x="225" y="465" width="110" height="70" rx="10"/>
+    <rect x="375" y="465" width="130" height="70" rx="10"/>
+    <rect x="545" y="465" width="130" height="70" rx="10"/>
+    <rect x="715" y="465" width="130" height="70" rx="10"/>
+    <rect x="885" y="465" width="130" height="70" rx="10"/>
+  </g>
+  <text class="box-label ink" x="280" y="506">Alert</text>
+  <text class="box-label ink" x="440" y="506">Triage</text>
+  <text class="box-label ink" x="610" y="506">Investigate</text>
+  <text class="box-label ink" x="780" y="506">Approve</text>
+  <text class="box-label ink" x="950" y="506">Contain</text>
+  <text class="edge-label muted" x="355" y="488">queue</text>
+  <text class="edge-label muted" x="525" y="488">handoff</text>
+  <text class="edge-label muted" x="695" y="488">handoff</text>
+  <text class="edge-label muted" x="865" y="480">minutes</text>
+  <text class="edge-label muted" x="865" y="494">or hours</text>
+
+  <text class="note muted" x="580" y="662">The controls still work. The workflow connecting them must move faster.</text>
+</svg>

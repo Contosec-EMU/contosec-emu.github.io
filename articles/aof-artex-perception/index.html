@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Carlos Suarez">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1815" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Contosec RSS" href="/feed.xml">
+<link rel="canonical" href="https://contosec.com/articles/aof-artex-perception/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<title>When offensive security becomes agentic</title>
+<meta name="description" content="What Agentic Offensive Frameworks and ARTEX change for defenders, and how Microsoft Perception is being built to help security teams respond at agentic speed.">
+<meta property="og:title" content="When offensive security becomes agentic">
+<meta property="og:description" content="What AOFs and ARTEX change for defenders, and how Microsoft Perception is being built to help security teams respond at agentic speed.">
+<meta property="og:url" content="https://contosec.com/articles/aof-artex-perception/">
+<meta property="og:type" content="article">
+
+<script>
+  (function () {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+
+<style>
+:root {
+  --bg: oklch(0.985 0.005 80);
+  --bg-elev: oklch(0.965 0.006 80);
+  --bg-sunk: oklch(0.945 0.007 80);
+  --ink: oklch(0.20 0.012 70);
+  --ink-soft: oklch(0.32 0.012 70);
+  --muted: oklch(0.46 0.012 70);
+  --hairline: oklch(0.88 0.008 70);
+  --accent: oklch(0.55 0.18 245);
+  --accent-soft: oklch(0.55 0.18 245 / 0.12);
+  --focus: oklch(0.55 0.18 245 / 0.45);
+  --font: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --bg: oklch(0.16 0.012 70);
+    --bg-elev: oklch(0.20 0.012 70);
+    --bg-sunk: oklch(0.13 0.012 70);
+    --ink: oklch(0.94 0.008 80);
+    --ink-soft: oklch(0.84 0.008 80);
+    --muted: oklch(0.66 0.012 70);
+    --hairline: oklch(0.28 0.012 70);
+    --accent: oklch(0.75 0.15 235);
+    --accent-soft: oklch(0.75 0.15 235 / 0.15);
+    --focus: oklch(0.75 0.15 235 / 0.55);
+  }
+}
+html[data-theme="dark"] {
+  --bg: oklch(0.16 0.012 70);
+  --bg-elev: oklch(0.20 0.012 70);
+  --bg-sunk: oklch(0.13 0.012 70);
+  --ink: oklch(0.94 0.008 80);
+  --ink-soft: oklch(0.84 0.008 80);
+  --muted: oklch(0.66 0.012 70);
+  --hairline: oklch(0.28 0.012 70);
+  --accent: oklch(0.75 0.15 235);
+  --accent-soft: oklch(0.75 0.15 235 / 0.15);
+  --focus: oklch(0.75 0.15 235 / 0.55);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  text-decoration: none;
+}
+.skip-link:focus { left: 16px; }
+.shell { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 0 0;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.wordmark::after {
+  width: 8px;
+  height: 14px;
+  background: var(--accent);
+  content: '';
+  transform: translateY(2px);
+}
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  margin-right: 12px;
+  font-size: 12px;
+}
+.primary-nav a { color: var(--muted); text-decoration: none; }
+.primary-nav a:hover { color: var(--accent); }
+.theme-toggle {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 240ms var(--ease-out), border-color 240ms var(--ease-out), background 240ms var(--ease-out);
+}
+.theme-toggle:hover { border-color: var(--muted); background: var(--bg-elev); color: var(--ink); }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+  html:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+}
+
+.article-header {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 0 36px;
+  border-bottom: 1px solid var(--hairline);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.eyebrow a { color: var(--muted); text-decoration: none; }
+.eyebrow a:hover { color: var(--accent); }
+.crumb-sep { opacity: 0.5; }
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.article-meta .tag {
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.article-meta .sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.5;
+}
+.article-title {
+  margin-bottom: 18px;
+  color: var(--ink);
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.article-dek {
+  max-width: 60ch;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.8vw, 19px);
+  font-style: italic;
+  line-height: 1.5;
+}
+.article-byline { color: var(--muted); font-size: 13px; }
+.article-byline a {
+  color: inherit;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 3px;
+}
+.article-byline a:hover { color: var(--accent); }
+
+.article {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 0 64px;
+}
+.draft-note, .disclaimer {
+  margin-bottom: 30px;
+  padding: 15px 18px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--bg-elev);
+}
+.draft-note p, .disclaimer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.article h2 {
+  margin: 48px 0 16px;
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.article p, .article li {
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.72;
+}
+.article p { max-width: 64ch; margin-bottom: 22px; }
+.article ul {
+  max-width: 64ch;
+  margin: 0 0 22px 22px;
+}
+.article li { margin-bottom: 8px; }
+.article a {
+  padding-bottom: 1px;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.article a:hover { opacity: 0.75; }
+.article strong { color: var(--ink); font-weight: 600; }
+
+.diagram {
+  width: min(980px, calc(100vw - 40px));
+  margin: 38px 0 44px 50%;
+  transform: translateX(-50%);
+}
+.diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--bg-elev);
+}
+.diagram figcaption {
+  max-width: 760px;
+  margin: 10px auto 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.sources {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline);
+}
+.sources h2 { margin-top: 0; font-size: 20px; }
+.sources li { font-size: 14px; line-height: 1.55; }
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0 36px;
+  border-top: 1px solid var(--hairline);
+  color: var(--muted);
+  font-size: 12px;
+}
+.site-footer a { color: var(--muted); text-decoration: none; }
+.site-footer a:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .shell { padding: 0 20px; }
+  .masthead { gap: 12px; }
+  .primary-nav { display: none; }
+  .article-header { padding-top: 40px; }
+  .article { padding-top: 32px; }
+  .article h2 { margin-top: 40px; font-size: 23px; }
+  .article p, .article li { font-size: 16px; }
+  .diagram { width: calc(100vw - 24px); margin-top: 30px; margin-bottom: 36px; }
+  .site-footer { flex-direction: column; }
+}
+@media print {
+  .masthead, .theme-toggle, .site-footer, .draft-note { display: none; }
+  body { background: white; color: black; }
+  .shell { max-width: none; padding: 0; }
+  .article-header, .article { max-width: none; }
+  .diagram { width: 100%; margin-left: 0; transform: none; break-inside: avoid; }
+}
+</style>
+</head>
+
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-label="Contosec home">contosec</a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/#articles">Articles</a>
+      <a href="/#projects">Projects</a>
+      <a href="/about/">About</a>
+    </nav>
+    <button id="articleTheme" class="theme-toggle" type="button" aria-label="Toggle color theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>
+      </svg>
+    </button>
+  </header>
+
+  <article id="main">
+    <header class="article-header">
+      <div class="eyebrow">
+        <a href="/">contosec</a>
+        <span class="crumb-sep">/</span>
+        <span>Articles</span>
+      </div>
+      <div class="article-meta">
+        <span>Draft</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="tag">AI Security &middot; AOF &middot; Perception</span>
+      </div>
+      <h1 class="article-title">When offensive security becomes agentic</h1>
+      <p class="article-dek">What Agentic Offensive Frameworks and ARTEX change for defenders, and why the defensive response has to move at a similar speed.</p>
+      <div class="article-byline">By <a href="/about/">Carlos Suarez</a> &middot; Unpublished draft</div>
+    </header>
+
+    <div class="article">
+      <div class="draft-note"><p><strong>Draft:</strong> This article is not published and is excluded from search indexing, the Contosec homepage, RSS, and the sitemap.</p></div>
+      <div class="disclaimer"><p>The views and opinions expressed here are my own and do not represent Microsoft. This content is not official Microsoft documentation and is not supported by Microsoft.</p></div>
+
+      <p>There has been a lot of noise around ARTEX over the past few weeks. Some of it has been useful, some of it has made the technology sound almost magical, and some of it has reduced the discussion to another AI-powered hacking tool. I think all three miss the part security teams should care about.</p>
+
+      <p>ARTEX matters, but not because it invented a new way to break into an environment. The vulnerabilities, weak credentials, exposed secrets, poor configurations, and excessive permissions it uses have been with us for years. What changed is the operating model behind the attack. An AI system can now take a goal, break it into steps, use real offensive tools, learn from the results, and keep trying until it finds a path forward. It can do this very quickly, across several paths at once, without waiting for a person to decide what to try next.</p>
+
+      <p>This is the larger story behind Agentic Offensive Frameworks, or AOFs. ARTEX is one implementation of that idea, and it has become the most visible example because threat actors are already using it.</p>
+
+      <h2>What is an Agentic Offensive Framework?</h2>
+
+      <p>An AOF is easier to understand if we stop thinking about a chatbot and think about a small offensive team.</p>
+
+      <p>The operator gives the framework an objective and defines the scope. A planning agent turns that objective into smaller goals. Worker agents use scanners, browsers, scripts, credential tools, and exploitation frameworks to pursue those goals. What they discover goes into shared memory, often represented as a graph of systems, identities, findings, and possible attack paths. The planner reviews that new information and decides what should happen next.</p>
+
+      <p>If one technique fails, the framework can adjust the request, use another tool, or try a different path. If it gets access, it can immediately move to the next stage. The loop continues until the objective is met or the operator's configured limits are reached.</p>
+
+      <figure class="diagram">
+        <img src="aof-operating-loop.svg" width="1160" height="720" loading="lazy" alt="Flow diagram showing an operator setting an objective, a planner assigning work to agents, agents acting on a target, and results returning through shared knowledge for replanning.">
+        <figcaption>Figure 1. An AOF observes results, updates shared knowledge, and replans until the objective is reached or its limits are met.</figcaption>
+      </figure>
+
+      <p>The framework becomes agentic when it can observe those results and change its plan while it works. That is different from a chatbot generating a command or recommending the next step to a human.</p>
+
+      <p>That does not make an AOF an all-powerful autonomous hacker. It still needs something it can use: an exposed service, a vulnerable application, a weak password, a leaked secret, a poorly protected recovery flow, or permissions that allow it to go farther than they should. The attack paths are familiar. The uncomfortable difference is that the framework can work those paths with a level of persistence that is difficult for a human team to match.</p>
+
+      <p>Give it a goal and it can keep going 24 hours a day. It does not get tired, move to another incident, or wait for the next shift. It can retry variations of the same technique, launch parallel workers, and change direction as soon as new information appears. It may fail many times, but failure is cheap when another attempt can begin seconds later.</p>
+
+      <h2>ARTEX makes the problem real</h2>
+
+      <p>ARTEX is a publicly available AI-driven penetration testing platform. Its backend coordinates multiple agents that can move through reconnaissance, exploitation, validation, and reporting with little human involvement. It can use a real shell and common security tools. It can also work with different model providers, including open-weight models and models modified to remove their original safeguards.</p>
+
+      <p>The framework is not tied to the safety controls or telemetry of one AI provider. If one model is blocked, rate-limited, or runs out of quota, ARTEX can be configured to switch to another. Open tools and open models also mean that capable offensive automation is no longer limited to a well-funded team building everything from scratch. They reduce the cost of running long, persistent operations.</p>
+
+      <p>Microsoft Threat Intelligence reports that it has observed both state-sponsored and financially motivated groups integrating ARTEX into their tooling. The named actors include Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, and Salt Typhoon. Microsoft has also seen ARTEX used in campaigns involving exposed secrets, supply-chain compromise, and internet-facing systems.</p>
+
+      <p>The detailed <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">Microsoft Threat Intelligence ARTEX report</a> is worth reading because it avoids the hype. The report is clear that ARTEX does not introduce new attack techniques. It uses existing penetration-testing tools and familiar methods. Depending on the target and its defenses, however, it can move from reconnaissance to persistent, privileged access in minutes.</p>
+
+      <p>That distinction is important. We do not need ARTEX to discover a new class of vulnerability before it becomes dangerous. We already give attackers enough paths through unpatched services, public applications, reused credentials, forgotten secrets, and overprivileged identities. ARTEX changes how aggressively those paths can be explored.</p>
+
+      <p>It also changes what useful detection looks like. Blocking an ARTEX user agent or a known IP address may help for a while, but those indicators are easy to change. The more durable signal is behavioral. Microsoft describes short bursts of varied requests, rapid retries, several attack paths running at once, and almost no pause between one stage of the attack and the next. If one route is contained, activity may restart through another.</p>
+
+      <p>This behavior will not be unique to ARTEX. Other AOFs can produce the same pattern because the pattern comes from the operating model, not the name of the tool.</p>
+
+      <h2>The defender's speed problem</h2>
+
+      <p>Most security operations were built around a human tempo. An alert arrives. Someone reviews it. If it looks suspicious, another person may investigate. A containment action may require approval from a different team. Meanwhile, exposure management, vulnerability remediation, threat intelligence, and the SOC often operate in separate queues.</p>
+
+      <p>That model already struggles under normal alert volume. Against an AOF, the pauses between those steps become part of the attacker's advantage.</p>
+
+      <p>An agentic attacker can test a credential, discover a cloud permission, query another system, and begin exploring the next path before an analyst has finished opening the first alert. It can run those actions in parallel and keep doing it after business hours. Traditional controls still matter, but the defensive workflow connecting them cannot remain entirely manual.</p>
+
+      <figure class="diagram">
+        <img src="attacker-defender-velocity.svg" width="1160" height="700" loading="lazy" alt="Two-lane diagram comparing an agentic attacker moving between attack stages in seconds with a traditional defender moving through queues and handoffs over minutes or hours.">
+        <figcaption>Figure 2. The controls still work. The workflow connecting them must move faster.</figcaption>
+      </figure>
+
+      <p>This does not mean Defender, SIEM, EDR, identity protection, or exposure management are obsolete. Quite the opposite. Those controls produce the signals and enforcement points required to stop the attack. The issue is how quickly the security team can connect the evidence, understand what is happening, and act across them.</p>
+
+      <p>Microsoft has been working on the other side of this problem: how to help defenders investigate and respond at a similar speed.</p>
+
+      <h2>Microsoft Perception: a team of agents for the defender</h2>
+
+      <p>Microsoft Perception is Microsoft's agentic security platform. The simplest way I can explain it is this: if an AOF gives an attacker a coordinated team of agents, Perception is designed to give the security team its own coordinated team, grounded in the signals and controls already present across the Microsoft security stack.</p>
+
+      <p>Perception organizes its agents into red, blue, and green roles. Red agents work before a breach. They look for paths an attacker may be able to use and help validate whether a weakness is actually exploitable. The Web App Pen Test Agent, for example, can test an approved web application and produce evidence, affected endpoints, severity, and steps to reproduce a confirmed finding.</p>
+
+      <p>Blue agents handle defensive work in the SOC. They can triage alerts, investigate attacks, process threat intelligence, and help author detections. Microsoft says the Triage Agent now covers about 80 percent of the alert volume in a typical Defender queue, based on its analysis of roughly eight million alerts. That is an aggregate coverage figure, not a promise that every customer will see the same number, but it shows the kind of scale Microsoft is targeting.</p>
+
+      <p>Green agents focus on reducing exposure. They prioritize the risks that matter, recommend remediation, and can coordinate work such as targeted protection or patching while IT remains in control of deployment. The real value comes from the playbook connecting all three roles. A red agent can validate a weakness, a green agent can recommend a WAF rule or another mitigation, and a blue agent can use the same evidence to improve detection. The context moves with the work instead of being copied manually between separate queues.</p>
+
+      <figure class="diagram">
+        <img src="perception-agent-loop.svg" width="1160" height="760" loading="lazy" alt="Diagram showing Microsoft Perception coordinating red, blue, and green security agents through a shared playbook under security-team scope, policy, and approval.">
+        <figcaption>Figure 3. Perception coordinates specialized agents while the security team retains control of scope, policy, and consequential actions.</figcaption>
+      </figure>
+
+      <p>In the Ignite session, Hari Pulapaka described the idea as giving every analyst a team of agents. I think that is a useful way to frame it. Perception is not there to replace the security team. It is there to carry the continuous work that does not scale through people alone, while leaving the objective, approval boundaries, and consequential decisions with humans.</p>
+
+      <p>That human control is not a small detail. Offensive agents are useful because they are persistent and adaptable. A defensive agent with broad, unchecked authority would create its own risk. Microsoft says Perception agents have identities that are visible through Agent 365, use role-based access control, and log their work so sessions can be reviewed and audited. Agents can be blocked or disabled. Critical actions remain subject to human approval.</p>
+
+      <p>The red-team controls are also worth calling out. A target must be approved and ownership validated before the Web App Pen Test Agent can test it. The team can review the test plan before execution, and authenticated testing can be configured for the approved application. These controls are not glamorous, but they are what separate a useful security agent from an uncontrolled offensive tool.</p>
+
+      <h2>Responding to an AOF with a defensive loop</h2>
+
+      <p>There is a direct connection between the way ARTEX works and the way Perception is being built.</p>
+
+      <p>ARTEX keeps a graph of what it discovers, uses agents to pursue goals, evaluates the results, and replans. Perception reasons over security signals and exposure context, assigns work to specialized agents, and uses playbooks to carry findings through investigation and remediation. One loop looks for a path to the objective. The other tries to find, understand, and close that path first.</p>
+
+      <p>The answer to an agentic attacker is not to put an AI label on the SOC. It is to shorten the distance between signal and action without removing the controls that make the action safe.</p>
+
+      <p>For example, the Threat Intelligence Agent can read external research and extract the behaviors and indicators that matter. The Detection Authoring Agent can turn that information into tenant-aware KQL recommendations, test them against historical data, and show analysts the expected alert volume before deployment. An analyst still reviews and adjusts the recommendation, but much of the repetitive work between reading a report and producing a usable detection can happen in one coordinated flow.</p>
+
+      <p>The same applies on the proactive side. The Web App Pen Test Agent can validate a real weakness on an approved target. The Risk Reduction Agent can then recommend a targeted mitigation while the application team works on the permanent fix. That is a much tighter loop than adding a scanner result to a backlog and hoping it is prioritized before an attacker reaches it.</p>
+
+      <p>Microsoft is also exposing Perception through APIs and Model Context Protocol, so organizations can start playbooks from existing SIEM, SOAR, or IT service-management workflows and return the session artifacts to the tools their teams already use. This matters because most customers are not starting with an empty security architecture. Agentic defense needs to fit the operating model already in place.</p>
+
+      <h2>What I would focus on now</h2>
+
+      <p>AOFs do not make years of security practice irrelevant. They make the cost of delay much higher.</p>
+
+      <p>I would start with exposure. Internet-facing assets, vulnerable applications, weak authentication, leaked secrets, and unnecessary permissions are still the paths an attacker needs. External attack-surface discovery, vulnerability management, strong identity controls, secret hygiene, segmentation, and least privilege remain the foundation.</p>
+
+      <p>I would also look at behavior rather than wait for a perfect ARTEX signature. Rapid retries, unusual bursts, parallel activity, quick movement between attack stages, and renewed attempts after containment deserve attention. Rate limiting, bot protection, deception, honeytokens, and automatic attack disruption can all increase the cost of the agent's loop or stop it before a person can respond.</p>
+
+      <p>The defensive workflow deserves the same scrutiny. How long does it take to move from a new threat report to a detection? From a confirmed exposure to a mitigation? From a compromised identity to containment across endpoints and cloud resources? Those handoffs are where an AOF can create distance.</p>
+
+      <p>There is still a lot to learn here, and Microsoft Perception will continue to evolve. Some capabilities discussed at Ignite, including deeper enterprise authentication for red-team testing, more automated code fixes, dedicated red-team roles, and broader connector coverage, were presented as roadmap items rather than features customers should assume are available today.</p>
+
+      <p>But the direction is clear. Attackers are beginning to use agents to remove the pauses from their work. Defenders will need to do the same, without giving up identity, scope, auditability, or human authority.</p>
+
+      <p>The techniques may be familiar. The speed, persistence, and volume are not. That is the part of ARTEX, and AOFs more broadly, that I think security teams need to prepare for now.</p>
+
+      <section class="sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Sources</h2>
+        <ul>
+          <li><a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">What defenders need to know about ARTEX, the agentic AI framework threat actors abuse</a></li>
+          <li><a href="https://cloudsecurityalliance.org/artifacts/aof">The Third Wave: ARTEX and Agentic Offensive Frameworks</a></li>
+          <li><a href="https://techcommunity.microsoft.com/blog/perception-blog/whats-new-with-microsoft-perception-at-ignite-2026/4571834">What's new with Microsoft Perception at Ignite 2026</a></li>
+          <li><a href="https://www.microsoft.com/en-us/security/blog/2026/10/19/agents-are-your-newest-insiders-security-must-move-at-their-speed/">Agents are your newest insiders. Security must move at their speed.</a></li>
+          <li><a href="https://ignite.microsoft.com/en-US/sessions/1787856622200001ENO2-1791588069949001CZuI?source=sessions">Project Perception Roadmap: New Capabilities, Use Cases &amp; What's Next</a></li>
+        </ul>
+      </section>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <span>&copy; <span id="year"></span> Contosec</span>
+    <span><a href="/feed.xml">RSS</a> &middot; <a href="/about/">About</a></span>
+  </footer>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function () {
+  var button = document.getElementById('articleTheme');
+  var root = document.documentElement;
+  function currentTheme() {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  button.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+})();
+</script>
+</body>
+</html>
