@@ -298,6 +298,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   margin: 0 auto;
   font-family: var(--font);
 }
+.flow-diagram svg.aof-loop { max-width: 800px; }
 .flow-diagram figcaption {
   max-width: 60ch;
   margin: 18px auto 0;
@@ -442,6 +443,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   .article p, .article li { font-size: 16px; }
   .flow-diagram { padding: 18px 12px 14px; }
   .flow-diagram svg { width: 600px; max-width: none; }
+  .flow-diagram svg.aof-loop { width: 700px; }
   .flow-diagram figcaption { font-size: 13px; }
   .diagram { margin-top: 30px; margin-bottom: 36px; }
   .site-footer { flex-direction: column; }
@@ -515,7 +517,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
       <p>If one technique fails, the framework can adjust the request, use another tool, or try a different path. If it gets access, it can immediately move to the next stage. The loop continues until the objective is met or the operator's configured limits are reached.</p>
 
       <figure class="flow-diagram" aria-label="An operator gives an Agentic Offensive Framework an objective. The framework plans, assigns work, acts on the target, updates shared knowledge, and replans.">
-        <svg viewBox="0 0 720 292" role="img" aria-label="An operator supplies an objective and scope. Inside the AOF, a planner assigns work to parallel agents, which act on the target. Results update shared knowledge and return to the planner for another attempt or a final report." preserveAspectRatio="xMidYMid meet">
+        <svg class="aof-loop" viewBox="0 0 800 292" role="img" aria-label="An operator supplies an objective and scope. Inside the AOF, a planner assigns work to parallel agents, which act on the target. Results update shared knowledge and return to the planner for another attempt or a final report." preserveAspectRatio="xMidYMid meet">
           <defs>
             <marker id="aof-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/>
@@ -528,16 +530,16 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
             <text class="fd-sub" x="24" y="121">objective + scope</text>
           </g>
           <g class="fd-zone">
-            <rect x="155" y="30" width="555" height="246" rx="10"/>
+            <rect x="155" y="30" width="635" height="246" rx="10"/>
           </g>
           <rect class="fd-zone-label" x="174" y="18" width="218" height="26" rx="5"/>
           <text class="fd-zone-label-text" x="188" y="35">Agentic Offensive Framework</text>
           <g class="fd-edges">
             <line class="fd-edge-accent" x1="135" y1="106" x2="180" y2="106" marker-end="url(#aof-head)"/>
-            <line class="fd-edge-accent" x1="305" y1="106" x2="330" y2="106" marker-end="url(#aof-head)"/>
-            <line class="fd-edge-danger" x1="475" y1="106" x2="500" y2="106" marker-end="url(#aof-head)"/>
-            <line class="fd-edge-danger" x1="593" y1="140" x2="593" y2="198" marker-end="url(#aof-head)"/>
-            <line class="fd-edge-accent" x1="500" y1="232" x2="305" y2="232" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-accent" x1="305" y1="106" x2="365" y2="106" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-danger" x1="510" y1="106" x2="570" y2="106" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-danger" x1="663" y1="140" x2="663" y2="198" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-accent" x1="570" y1="232" x2="305" y2="232" marker-end="url(#aof-head)"/>
             <line class="fd-edge-accent fd-edge-dashed" x1="243" y1="198" x2="243" y2="140" marker-end="url(#aof-head)"/>
           </g>
           <g class="fd-node-accent">
@@ -546,27 +548,27 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
             <text class="fd-sub" x="194" y="121">choose next steps</text>
           </g>
           <g class="fd-node">
-            <rect x="330" y="72" width="145" height="68" rx="7"/>
-            <text class="fd-title" x="344" y="101">Parallel agents</text>
-            <text class="fd-sub" x="344" y="121">run tools + actions</text>
+            <rect x="365" y="72" width="145" height="68" rx="7"/>
+            <text class="fd-title" x="379" y="101">Parallel agents</text>
+            <text class="fd-sub" x="379" y="121">run tools + actions</text>
           </g>
           <g class="fd-node-danger">
-            <rect x="500" y="72" width="185" height="68" rx="7"/>
-            <text class="fd-title" x="514" y="101">Target</text>
-            <text class="fd-sub" x="514" y="121">apps · identity · cloud</text>
+            <rect x="570" y="72" width="185" height="68" rx="7"/>
+            <text class="fd-title" x="584" y="101">Target</text>
+            <text class="fd-sub" x="584" y="121">apps · identity · cloud</text>
           </g>
           <g class="fd-node-accent">
-            <rect x="500" y="198" width="185" height="68" rx="7"/>
-            <text class="fd-title-accent" x="514" y="227">Shared knowledge</text>
-            <text class="fd-sub" x="514" y="247">findings · paths</text>
+            <rect x="570" y="198" width="185" height="68" rx="7"/>
+            <text class="fd-title-accent" x="584" y="227">Shared knowledge</text>
+            <text class="fd-sub" x="584" y="247">findings · paths</text>
           </g>
           <g class="fd-node-ghost">
             <rect x="180" y="198" width="125" height="68" rx="7"/>
             <text class="fd-title" x="194" y="227">Evaluate</text>
             <text class="fd-sub" x="194" y="247">report or replan</text>
           </g>
-          <text class="fd-edge-label-danger" x="608" y="173">results</text>
-          <text class="fd-edge-label" x="402" y="222" text-anchor="middle">context</text>
+          <text class="fd-edge-label-danger" x="678" y="173">results</text>
+          <text class="fd-edge-label" x="438" y="222" text-anchor="middle">context</text>
           <text class="fd-edge-label" x="260" y="173">retry / replan</text>
         </svg>
         <figcaption>Figure 1. An AOF observes results, updates shared knowledge, and replans until the objective is reached or its limits are met.</figcaption>
