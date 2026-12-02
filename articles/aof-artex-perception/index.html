@@ -572,7 +572,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <p>ARTEX is one implementation of this AOF model. It is an AI-driven penetration testing platform whose backend coordinates multiple agents. Those agents can move through reconnaissance, exploitation, validation, and reporting with little human involvement. They can use a real shell, common security tools, and different model providers, including open-weight models and models modified to remove their original safeguards.</p>
 
-      <p>The original ARTEX source code was removed by its developer in October 2026, but by then other people had copies. Microsoft reports that developers continued publishing their own versions. One public GitHub repository now describes itself as a <a href="https://github.com/BaaRai/ARTEX">community continuation of the original project</a>. It is a useful reminder that removing the original repository does not remove code that has already been copied and distributed.</p>
+      <p>The original ARTEX source code was removed by its developer in October 2026, but by then other people had copies and continued publishing their own versions. One public GitHub repository now describes itself as a <a href="https://github.com/BaaRai/ARTEX">community continuation of the original project</a>. It is a useful reminder that removing the original repository does not remove code that has already been copied and distributed.</p>
 
       <div class="disclaimer">
         <p><strong>A quick note:</strong> I am linking to the public continuation for defensive research and awareness, not as a recommendation to run it. Offensive tools should only be inspected or tested in an isolated environment that you own or are explicitly authorized to assess.</p>
@@ -580,7 +580,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <p>The framework is not tied to the safety controls or telemetry of one AI provider. If one model is blocked, rate-limited, or runs out of quota, ARTEX can be configured to switch to another. Open tools and open models also mean that capable offensive automation is no longer limited to a well-funded team building everything from scratch. They reduce the cost of running long, persistent operations.</p>
 
-      <p>Microsoft Threat Intelligence reports that it has observed both state-sponsored and financially motivated groups integrating ARTEX into their tooling. The named actors include Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, and Salt Typhoon. Microsoft has also seen ARTEX used in campaigns involving exposed secrets, supply-chain compromise, and internet-facing systems.</p>
+      <p>Our Threat Intelligence team has observed both state-sponsored and financially motivated groups integrating ARTEX into their tooling. The named actors include Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, and Salt Typhoon. The activity involved exposed secrets, supply-chain compromise, and internet-facing systems.</p>
 
       <p>The detailed <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">Microsoft Threat Intelligence ARTEX report</a> is worth reading because it avoids the hype. The report is clear that ARTEX does not introduce new attack techniques. It uses existing penetration-testing tools and familiar methods. Depending on the target and its defenses, however, it can move from reconnaissance to persistent, privileged access in minutes.</p>
 
@@ -592,7 +592,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <p>That distinction is important. We do not need ARTEX to discover a new class of vulnerability before it becomes dangerous. We already give attackers enough paths through unpatched services, public applications, reused credentials, forgotten secrets, and overprivileged identities. ARTEX changes how aggressively those paths can be explored.</p>
 
-      <p>It also changes what useful detection looks like. Blocking an ARTEX user agent or a known IP address may help for a while, but those indicators are easy to change. The more durable signal is behavioral. Microsoft describes short bursts of varied requests, rapid retries, several attack paths running at once, and almost no pause between one stage of the attack and the next. If one route is contained, activity may restart through another.</p>
+      <p>It also changes what useful detection looks like. Blocking an ARTEX user agent or a known IP address may help for a while, but those indicators are easy to change. The more durable signal is behavioral: short bursts of varied requests, rapid retries, several attack paths running at once, and almost no pause between one stage of the attack and the next. If one route is contained, activity may restart through another.</p>
 
       <p>This behavior will not be unique to ARTEX. Other AOFs can produce the same pattern because the pattern comes from the operating model, not the name of the tool.</p>
 
@@ -660,15 +660,15 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <p>This does not mean Defender, SIEM, EDR, identity protection, or exposure management are obsolete. Quite the opposite. Those controls produce the signals and enforcement points required to stop the attack. The issue is how quickly the security team can connect the evidence, understand what is happening, and act across them.</p>
 
-      <p>Microsoft has been working on the other side of this problem: how to help defenders investigate and respond at a similar speed.</p>
+      <p>At Microsoft, we have been working on the other side of this problem: how to help defenders investigate and respond at a similar speed.</p>
 
       <h2>Microsoft Perception: a team of agents for the defender</h2>
 
-      <p>Microsoft Perception is Microsoft's agentic security platform. The simplest way I can explain it is this: if an AOF gives an attacker a coordinated team of agents, Perception is designed to give the security team its own coordinated team, grounded in the signals and controls already present across the Microsoft security stack.</p>
+      <p>Microsoft Perception is our agentic security platform. The simplest way I can explain it is this: if an AOF gives an attacker a coordinated team of agents, Perception is designed to give the security team its own coordinated team, grounded in the signals and controls already present across our security stack.</p>
 
       <p>Perception organizes its agents into red, blue, and green roles. Red agents work before a breach. They look for paths an attacker may be able to use and help validate whether a weakness is actually exploitable. The Web App Pen Test Agent, for example, can test an approved web application and produce evidence, affected endpoints, severity, and steps to reproduce a confirmed finding.</p>
 
-      <p>Blue agents handle defensive work in the SOC. They can triage alerts, investigate attacks, process threat intelligence, and help author detections. Microsoft says the Triage Agent now covers about 80 percent of the alert volume in a typical Defender queue, based on its analysis of roughly eight million alerts. That is an aggregate coverage figure, not a promise that every customer will see the same number, but it shows the kind of scale Microsoft is targeting.</p>
+      <p>Blue agents handle defensive work in the SOC. They can triage alerts, investigate attacks, process threat intelligence, and help author detections. During Ignite, the Perception team shared that the Triage Agent now covers about 80 percent of the alert volume in a typical Defender queue, based on an analysis of roughly eight million alerts. That is an aggregate coverage figure, not a promise that every customer will see the same number, but it shows the kind of scale we are targeting.</p>
 
       <p>Green agents focus on reducing exposure. They prioritize the risks that matter, recommend remediation, and can coordinate work such as targeted protection or patching while IT remains in control of deployment. The real value comes from the playbook connecting all three roles. A red agent can validate a weakness, a green agent can recommend a WAF rule or another mitigation, and a blue agent can use the same evidence to improve detection. The context moves with the work instead of being copied manually between separate queues.</p>
 
@@ -679,7 +679,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <p>In the Ignite session, Hari Pulapaka described the idea as giving every analyst a team of agents. I think that is a useful way to frame it. Perception is not there to replace the security team. It is there to carry the continuous work that does not scale through people alone, while leaving the objective, approval boundaries, and consequential decisions with humans.</p>
 
-      <p>That human control is not a small detail. Offensive agents are useful because they are persistent and adaptable. A defensive agent with broad, unchecked authority would create its own risk. Microsoft says Perception agents have identities that are visible through Agent 365, use role-based access control, and log their work so sessions can be reviewed and audited. Agents can be blocked or disabled. Critical actions remain subject to human approval.</p>
+      <p>That human control is not a small detail. Offensive agents are useful because they are persistent and adaptable. A defensive agent with broad, unchecked authority would create its own risk. Perception agents have identities that are visible through Agent 365, use role-based access control, and log their work so sessions can be reviewed and audited. Agents can be blocked or disabled. Critical actions remain subject to human approval.</p>
 
       <p>The red-team controls are also worth calling out. A target must be approved and ownership validated before the Web App Pen Test Agent can test it. The team can review the test plan before execution, and authenticated testing can be configured for the approved application. These controls are not glamorous, but they are what separate a useful security agent from an uncontrolled offensive tool.</p>
 
@@ -695,7 +695,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <p>The same applies on the proactive side. The Web App Pen Test Agent can validate a real weakness on an approved target. The Risk Reduction Agent can then recommend a targeted mitigation while the application team works on the permanent fix. That is a much tighter loop than adding a scanner result to a backlog and hoping it is prioritized before an attacker reaches it.</p>
 
-      <p>Microsoft is also exposing Perception through APIs and Model Context Protocol, so organizations can start playbooks from existing SIEM, SOAR, or IT service-management workflows and return the session artifacts to the tools their teams already use. This matters because most customers are not starting with an empty security architecture. Agentic defense needs to fit the operating model already in place.</p>
+      <p>Perception is also available through APIs and Model Context Protocol, so organizations can start playbooks from existing SIEM, SOAR, or IT service-management workflows and return the session artifacts to the tools their teams already use. This matters because most customers are not starting with an empty security architecture. Agentic defense needs to fit the operating model already in place.</p>
 
       <h2>What I would focus on now</h2>
 
@@ -707,7 +707,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <p>The defensive workflow deserves the same scrutiny. How long does it take to move from a new threat report to a detection? From a confirmed exposure to a mitigation? From a compromised identity to containment across endpoints and cloud resources? Those handoffs are where an AOF can create distance.</p>
 
-      <p>There is still a lot to learn here, and Microsoft Perception will continue to evolve. Some capabilities discussed at Ignite, including deeper enterprise authentication for red-team testing, more automated code fixes, dedicated red-team roles, and broader connector coverage, were presented as roadmap items rather than features customers should assume are available today.</p>
+      <p>There is still a lot to learn here, and Perception will continue to evolve. Some capabilities discussed at Ignite, including deeper enterprise authentication for red-team testing, more automated code fixes, dedicated red-team roles, and broader connector coverage, were presented as roadmap items rather than features customers should assume are available today.</p>
 
       <p>But the direction is clear. Attackers are beginning to use agents to remove the pauses from their work. Defenders will need to do the same, without giving up identity, scope, auditability, or human authority.</p>
 
