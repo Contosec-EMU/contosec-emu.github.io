@@ -281,7 +281,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   --fd-accent-soft: var(--accent-soft);
   --fd-danger: oklch(0.54 0.18 25);
   --fd-danger-soft: oklch(0.54 0.18 25 / 0.1);
-  --fd-zone-bg: color-mix(in oklch, var(--accent) 5%, var(--bg-elev));
+  --fd-zone-bg: color-mix(in oklch, var(--accent) 10%, var(--bg-elev));
   margin: 28px 0 36px;
   padding: 28px 22px 18px;
   background: var(--bg-sunk);
@@ -333,8 +333,17 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .fd-zone rect {
   fill: var(--fd-zone-bg);
   stroke: var(--fd-accent);
-  stroke-width: 1.4;
-  stroke-dasharray: 5 4;
+  stroke-width: 2.2;
+}
+.fd-zone-label {
+  fill: var(--fd-accent);
+}
+.fd-zone-label-text {
+  fill: var(--bg);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
 }
 .fd-title { fill: var(--fd-text); font-size: 14px; font-weight: 600; }
 .fd-title-accent { fill: var(--fd-accent); font-size: 14px; font-weight: 700; }
@@ -359,10 +368,10 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .fd-edges path {
   fill: none;
   stroke: var(--fd-line);
-  stroke-width: 1.4;
+  stroke-width: 2;
 }
-.fd-edges .fd-edge-accent { stroke: var(--fd-accent); stroke-width: 1.6; }
-.fd-edges .fd-edge-danger { stroke: var(--fd-danger); stroke-width: 1.6; }
+.fd-edges .fd-edge-accent { stroke: var(--fd-accent); stroke-width: 2.2; }
+.fd-edges .fd-edge-danger { stroke: var(--fd-danger); stroke-width: 2.2; }
 .fd-edges .fd-edge-dashed { stroke-dasharray: 6 4; }
 .fd-point { fill: var(--fd-card-bg); stroke-width: 2; }
 .fd-point-danger { stroke: var(--fd-danger); }
@@ -506,58 +515,59 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
       <p>If one technique fails, the framework can adjust the request, use another tool, or try a different path. If it gets access, it can immediately move to the next stage. The loop continues until the objective is met or the operator's configured limits are reached.</p>
 
       <figure class="flow-diagram" aria-label="An operator gives an Agentic Offensive Framework an objective. The framework plans, assigns work, acts on the target, updates shared knowledge, and replans.">
-        <svg viewBox="0 0 720 276" role="img" aria-label="An operator supplies an objective and scope. Inside the AOF, a planner assigns work to parallel agents, which act on the target. Results update shared knowledge and return to the planner for another attempt or a final report." preserveAspectRatio="xMidYMid meet">
+        <svg viewBox="0 0 720 292" role="img" aria-label="An operator supplies an objective and scope. Inside the AOF, a planner assigns work to parallel agents, which act on the target. Results update shared knowledge and return to the planner for another attempt or a final report." preserveAspectRatio="xMidYMid meet">
           <defs>
-            <marker id="aof-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <marker id="aof-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/>
             </marker>
           </defs>
-          <text class="fd-eyebrow" x="10" y="50">Human direction</text>
+          <text class="fd-eyebrow" x="10" y="58">Human direction</text>
           <g class="fd-node">
-            <rect x="10" y="64" width="140" height="64" rx="7"/>
-            <text class="fd-title" x="24" y="91">Operator</text>
-            <text class="fd-sub" x="24" y="110">objective + scope</text>
+            <rect x="10" y="72" width="125" height="68" rx="7"/>
+            <text class="fd-title" x="24" y="101">Operator</text>
+            <text class="fd-sub" x="24" y="121">objective + scope</text>
           </g>
           <g class="fd-zone">
-            <rect x="170" y="24" width="540" height="236" rx="9"/>
+            <rect x="155" y="30" width="555" height="246" rx="10"/>
           </g>
-          <text class="fd-eyebrow-accent" x="188" y="48">Agentic Offensive Framework</text>
+          <rect class="fd-zone-label" x="174" y="18" width="218" height="26" rx="5"/>
+          <text class="fd-zone-label-text" x="188" y="35">Agentic Offensive Framework</text>
           <g class="fd-edges">
-            <line class="fd-edge-accent" x1="150" y1="96" x2="190" y2="96" marker-end="url(#aof-head)"/>
-            <line class="fd-edge-accent" x1="330" y1="96" x2="348" y2="96" marker-end="url(#aof-head)"/>
-            <line class="fd-edge-danger" x1="500" y1="96" x2="514" y2="96" marker-end="url(#aof-head)"/>
-            <line class="fd-edge-danger" x1="602" y1="128" x2="602" y2="186" marker-end="url(#aof-head)"/>
-            <line class="fd-edge-accent" x1="514" y1="218" x2="330" y2="218" marker-end="url(#aof-head)"/>
-            <line class="fd-edge-accent fd-edge-dashed" x1="260" y1="186" x2="260" y2="128" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-accent" x1="135" y1="106" x2="180" y2="106" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-accent" x1="305" y1="106" x2="330" y2="106" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-danger" x1="475" y1="106" x2="500" y2="106" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-danger" x1="593" y1="140" x2="593" y2="198" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-accent" x1="500" y1="232" x2="305" y2="232" marker-end="url(#aof-head)"/>
+            <line class="fd-edge-accent fd-edge-dashed" x1="243" y1="198" x2="243" y2="140" marker-end="url(#aof-head)"/>
           </g>
           <g class="fd-node-accent">
-            <rect x="190" y="64" width="140" height="64" rx="7"/>
-            <text class="fd-title-accent" x="204" y="91">Plan</text>
-            <text class="fd-sub" x="204" y="110">choose next steps</text>
+            <rect x="180" y="72" width="125" height="68" rx="7"/>
+            <text class="fd-title-accent" x="194" y="101">Plan</text>
+            <text class="fd-sub" x="194" y="121">choose next steps</text>
+          </g>
+          <g class="fd-node">
+            <rect x="330" y="72" width="145" height="68" rx="7"/>
+            <text class="fd-title" x="344" y="101">Parallel agents</text>
+            <text class="fd-sub" x="344" y="121">run tools + actions</text>
           </g>
           <g class="fd-node-danger">
-            <rect x="348" y="64" width="152" height="64" rx="7"/>
-            <text class="fd-title" x="362" y="91">Parallel agents</text>
-            <text class="fd-sub" x="362" y="110">run tools + actions</text>
-          </g>
-          <g class="fd-node-danger">
-            <rect x="514" y="64" width="176" height="64" rx="7"/>
-            <text class="fd-title" x="528" y="91">Target</text>
-            <text class="fd-sub" x="528" y="110">apps · identity · cloud</text>
+            <rect x="500" y="72" width="185" height="68" rx="7"/>
+            <text class="fd-title" x="514" y="101">Target</text>
+            <text class="fd-sub" x="514" y="121">apps · identity · cloud</text>
           </g>
           <g class="fd-node-accent">
-            <rect x="514" y="186" width="176" height="64" rx="7"/>
-            <text class="fd-title-accent" x="528" y="213">Shared knowledge</text>
-            <text class="fd-sub" x="528" y="232">findings · paths</text>
+            <rect x="500" y="198" width="185" height="68" rx="7"/>
+            <text class="fd-title-accent" x="514" y="227">Shared knowledge</text>
+            <text class="fd-sub" x="514" y="247">findings · paths</text>
           </g>
           <g class="fd-node-ghost">
-            <rect x="190" y="186" width="140" height="64" rx="7"/>
-            <text class="fd-title" x="204" y="213">Evaluate</text>
-            <text class="fd-sub" x="204" y="232">report or replan</text>
+            <rect x="180" y="198" width="125" height="68" rx="7"/>
+            <text class="fd-title" x="194" y="227">Evaluate</text>
+            <text class="fd-sub" x="194" y="247">report or replan</text>
           </g>
-          <text class="fd-edge-label-danger" x="616" y="160">results</text>
-          <text class="fd-edge-label" x="422" y="208" text-anchor="middle">context</text>
-          <text class="fd-edge-label" x="277" y="160">retry / replan</text>
+          <text class="fd-edge-label-danger" x="608" y="173">results</text>
+          <text class="fd-edge-label" x="402" y="222" text-anchor="middle">context</text>
+          <text class="fd-edge-label" x="260" y="173">retry / replan</text>
         </svg>
         <figcaption>Figure 1. An AOF observes results, updates shared knowledge, and replans until the objective is reached or its limits are met.</figcaption>
       </figure>
