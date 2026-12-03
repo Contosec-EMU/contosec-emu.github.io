@@ -247,6 +247,13 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   letter-spacing: -0.01em;
   line-height: 1.25;
 }
+.article h3 {
+  margin: 30px 0 8px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
 .article p, .article li {
   color: var(--ink-soft);
   font-size: 17px;
@@ -299,6 +306,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   font-family: var(--font);
 }
 .flow-diagram svg.aof-loop { max-width: 800px; }
+.flow-diagram svg.perception-stack { max-width: 760px; }
 .flow-diagram figcaption {
   max-width: 60ch;
   margin: 18px auto 0;
@@ -444,6 +452,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   .flow-diagram { padding: 18px 12px 14px; }
   .flow-diagram svg { width: 600px; max-width: none; }
   .flow-diagram svg.aof-loop { width: 700px; }
+  .flow-diagram svg.perception-stack { width: 720px; }
   .flow-diagram figcaption { font-size: 13px; }
   .diagram { margin-top: 30px; margin-bottom: 36px; }
   .site-footer { flex-direction: column; }
@@ -502,9 +511,9 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
       <div class="draft-note"><p><strong>Draft:</strong> This article is not published and is excluded from search indexing, the Contosec homepage, RSS, and the sitemap.</p></div>
       <div class="disclaimer"><p>The views and opinions expressed here are my own and do not represent Microsoft. This content is not official Microsoft documentation and is not supported by Microsoft.</p></div>
 
-      <p>There has been a lot of noise around ARTEX over the past few weeks. Some of it has been useful, some of it has made the technology sound almost magical, and some of it has reduced the discussion to another AI-powered hacking tool. I think all three miss the part security teams should care about.</p>
+      <p>There has been a lot of noise around ARTEX over the past few weeks. Some of the coverage has been useful. Other articles have made the technology sound almost magical, or reduced the discussion to another AI-powered hacking tool. Both miss the part security teams should care about.</p>
 
-      <p>ARTEX matters, but not because it invented a new way to break into an environment. The vulnerabilities, weak credentials, exposed secrets, poor configurations, and excessive permissions it uses have been with us for years. What changed is the operating model behind the attack. An AI system can now take a goal, break it into steps, use real offensive tools, learn from the results, and keep trying until it finds a path forward. It can do this very quickly, across several paths at once, without waiting for a person to decide what to try next.</p>
+      <p>ARTEX did not invent a new way to break into an environment. It works against weaknesses that have been with us for years, such as a poorly protected identity or an exposed secret. What changed is the operating model behind the attack. An AI system can take a goal and decide how to pursue it. It can use real offensive tools, learn from the results and keep trying until it finds a path forward. Several paths can be explored at the same time without waiting for a person to decide what to try next.</p>
 
       <p>This is the larger story behind Agentic Offensive Frameworks, or AOFs. ARTEX is one implementation of that idea, and it has become the most visible example because threat actors are already using it.</p>
 
@@ -512,7 +521,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <p>An AOF is easier to understand if we stop thinking about a chatbot and think about a small offensive team.</p>
 
-      <p>The operator gives the framework an objective and defines the scope. A planning agent turns that objective into smaller goals. Worker agents use scanners, browsers, scripts, credential tools, and exploitation frameworks to pursue those goals. What they discover goes into shared memory, often represented as a graph of systems, identities, findings, and possible attack paths. The planner reviews that new information and decides what should happen next.</p>
+      <p>The operator gives the framework an objective and defines the scope. A planning agent turns that objective into smaller goals. Worker agents choose and run the security tools needed for each task. What they discover goes into shared memory, often represented as a graph that connects systems and identities with possible attack paths. The planner reviews that new information and decides what should happen next.</p>
 
       <p>If one technique fails, the framework can adjust the request, use another tool, or try a different path. If it gets access, it can immediately move to the next stage. The loop continues until the objective is met or the operator's configured limits are reached.</p>
 
@@ -582,7 +591,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <h2>ARTEX makes the problem real</h2>
 
-      <p>ARTEX is one implementation of this AOF model. It is an AI-driven penetration testing platform whose backend coordinates multiple agents. Those agents can move through reconnaissance, exploitation, validation, and reporting with little human involvement. They can use a real shell, common security tools, and different model providers, including open-weight models and models modified to remove their original safeguards.</p>
+      <p>ARTEX is one implementation of this AOF model. It is an AI-driven penetration testing platform whose backend coordinates multiple agents. Together, they can run much of a penetration test with little human involvement. They have access to a real shell and common security tools. The backend can also use different model providers, including open-weight models and models modified to remove their original safeguards.</p>
 
       <p>The original ARTEX source code was removed by its developer in October 2026, but by then other people had copies and continued publishing their own versions. One public GitHub repository now describes itself as a <a href="https://github.com/BaaRai/ARTEX">community continuation of the original project</a>. It is a useful reminder that removing the original repository does not remove code that has already been copied and distributed.</p>
 
@@ -604,7 +613,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
       <p>That distinction is important. We do not need ARTEX to discover a new class of vulnerability before it becomes dangerous. We already give attackers enough paths through unpatched services, public applications, reused credentials, forgotten secrets, and overprivileged identities. ARTEX changes how aggressively those paths can be explored.</p>
 
-      <p>It also changes what useful detection looks like. Blocking an ARTEX user agent or a known IP address may help for a while, but those indicators are easy to change. The more durable signal is behavioral: short bursts of varied requests, rapid retries, several attack paths running at once, and almost no pause between one stage of the attack and the next. If one route is contained, activity may restart through another.</p>
+      <p>It also changes what useful detection looks like. Blocking an ARTEX user agent or a known IP address may help for a while, but those indicators are easy to change. The better signal is the behavior. Look for varied requests in short bursts, rapid retries, several attack paths running at once and almost no pause between stages. If one route is contained, activity may restart through another.</p>
 
       <p>This behavior will not be unique to ARTEX. Other AOFs can produce the same pattern because the pattern comes from the operating model, not the name of the tool.</p>
 
@@ -670,60 +679,130 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
         <figcaption>Figure 2. The controls still work. The workflow connecting them must move faster.</figcaption>
       </figure>
 
-      <p>This does not mean Defender, SIEM, EDR, identity protection, or exposure management are obsolete. Quite the opposite. Those controls produce the signals and enforcement points required to stop the attack. The issue is how quickly the security team can connect the evidence, understand what is happening, and act across them.</p>
+      <p>Defender and the rest of the security stack remain essential. Those controls produce the signals and enforcement points required to stop the attack. The issue is how quickly the security team can connect the evidence, understand what is happening and act across those controls.</p>
 
-      <p>At Microsoft, we have been working on the other side of this problem: how to help defenders investigate and respond at a similar speed.</p>
+      <h2>How Microsoft Perception fits into the response</h2>
 
-      <h2>Microsoft Perception: a team of agents for the defender</h2>
+      <p>At Microsoft, we have been working on the other side of this problem: helping defenders investigate and respond at a similar speed. At Ignite, we described Microsoft Perception as an agentic security system. It brings specialized security agents into a common architecture, but the agents are only one part of it. I find it easier to understand Perception by starting at the bottom of the stack.</p>
 
-      <p>Microsoft Perception is our agentic security platform. The simplest way I can explain it is this: if an AOF gives an attacker a coordinated team of agents, Perception is designed to give the security team its own coordinated team, grounded in the signals and controls already present across our security stack.</p>
+      <p>The foundation is the security estate customers already have. Defender and Sentinel provide signals from across the environment. Entra, Purview and Azure add identity, data and cloud context. Supported third-party products can contribute as well. These systems also provide the places where an approved action can be taken. Perception connects the signals with threat intelligence and exposure information to build context that agents can use.</p>
 
-      <p>Perception organizes its agents into red, blue, and green roles. Red agents work before a breach. They look for paths an attacker may be able to use and help validate whether a weakness is actually exploitable. The Web App Pen Test Agent, for example, can test an approved web application and produce evidence, affected endpoints, severity, and steps to reproduce a confirmed finding.</p>
+      <p>Above that context sits the harness. This is the coordination and control layer. It decides which agent and tool should handle a task, then carries the relevant context between them. It also keeps the work inside the permissions and scope defined by the security team. Identity, least-privilege access, approval requirements and auditing are applied here. A capable model without current security context or controlled access would not be a safe defensive system.</p>
 
-      <p>Blue agents handle defensive work in the SOC. They can triage alerts, investigate attacks, process threat intelligence, and help author detections. During Ignite, the Perception team shared that the Triage Agent now covers about 80 percent of the alert volume in a typical Defender queue, based on an analysis of roughly eight million alerts. That is an aggregate coverage figure, not a promise that every customer will see the same number, but it shows the kind of scale we are targeting.</p>
+      <p>Playbooks use the harness to coordinate agents around an outcome. One playbook may validate an exposure, investigate related activity, prepare a detection, and recommend a mitigation. The agents can work in parallel, but they share the same case context. The security team sets the objective and remains responsible for critical decisions.</p>
 
-      <p>Green agents focus on reducing exposure. They prioritize the risks that matter, recommend remediation, and can coordinate work such as targeted protection or patching while IT remains in control of deployment. The real value comes from the playbook connecting all three roles. A red agent can validate a weakness, a green agent can recommend a WAF rule or another mitigation, and a blue agent can use the same evidence to improve detection. The context moves with the work instead of being copied manually between separate queues.</p>
+      <figure class="flow-diagram" aria-label="Microsoft Perception builds agentic security playbooks on signals, security context, an orchestration harness, and specialized red, blue, and green agents.">
+        <svg class="perception-stack" viewBox="0 0 760 548" role="img" aria-label="A layered diagram. Defender, Sentinel, Entra, Purview, Azure, and third-party products provide signals and action points. Perception turns them into security context. A governed harness coordinates models, agents, and tools. Red, blue, and green agents work together in playbooks, with results feeding the next cycle." preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <marker id="perception-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--fd-accent)"/>
+            </marker>
+          </defs>
+
+          <text class="fd-eyebrow-accent" x="30" y="22">Microsoft Perception</text>
+
+          <g class="fd-edges">
+            <line class="fd-edge-accent" x1="380" y1="458" x2="380" y2="420" marker-end="url(#perception-head)"/>
+            <line class="fd-edge-accent" x1="380" y1="350" x2="380" y2="312" marker-end="url(#perception-head)"/>
+            <line class="fd-edge-accent" x1="380" y1="222" x2="380" y2="190" marker-end="url(#perception-head)"/>
+            <line class="fd-edge-accent" x1="380" y1="108" x2="380" y2="76" marker-end="url(#perception-head)"/>
+          </g>
+
+          <g class="fd-node-accent">
+            <rect x="150" y="26" width="460" height="50" rx="7"/>
+            <text class="fd-title-accent" x="380" y="49" text-anchor="middle">Playbooks</text>
+            <text class="fd-sub" x="380" y="66" text-anchor="middle">coordinate work around a security outcome</text>
+          </g>
+
+          <g class="fd-node">
+            <rect x="55" y="108" width="650" height="82" rx="8"/>
+            <text class="fd-eyebrow" x="75" y="130">Specialized agents</text>
+            <rect class="fd-role-red" x="75" y="143" width="185" height="30" rx="5"/>
+            <rect class="fd-role-blue" x="288" y="143" width="185" height="30" rx="5"/>
+            <rect class="fd-role-green" x="500" y="143" width="185" height="30" rx="5"/>
+            <text class="fd-role-text" x="168" y="163" text-anchor="middle">RED · VALIDATE</text>
+            <text class="fd-role-text" x="381" y="163" text-anchor="middle">BLUE · INVESTIGATE</text>
+            <text class="fd-role-text" x="593" y="163" text-anchor="middle">GREEN · HARDEN</text>
+          </g>
+
+          <g class="fd-zone">
+            <rect x="55" y="222" width="650" height="90" rx="8"/>
+          </g>
+          <rect class="fd-zone-label" x="75" y="210" width="170" height="24" rx="5"/>
+          <text class="fd-zone-label-text" x="88" y="226">Harness + models</text>
+          <text class="fd-title" x="75" y="260">Orchestration and governance</text>
+          <text class="fd-sub" x="75" y="282">route tasks · coordinate tools · carry context · choose task-appropriate models</text>
+          <text class="fd-sub" x="75" y="299">agent identity · least privilege · approved scope · human approval · audit</text>
+
+          <g class="fd-node-accent">
+            <rect x="55" y="350" width="650" height="70" rx="8"/>
+            <text class="fd-eyebrow-accent" x="75" y="373">Security context</text>
+            <text class="fd-title" x="75" y="396">What is happening, what is at risk, and what matters in this environment</text>
+          </g>
+
+          <g class="fd-node">
+            <rect x="20" y="458" width="720" height="72" rx="8"/>
+            <text class="fd-eyebrow" x="40" y="480">Signals + actuators</text>
+            <text class="fd-title" x="40" y="505">Defender</text>
+            <text class="fd-title" x="164" y="505">Sentinel</text>
+            <text class="fd-title" x="281" y="505">Entra</text>
+            <text class="fd-title" x="380" y="505">Purview</text>
+            <text class="fd-title" x="496" y="505">Azure</text>
+            <text class="fd-title" x="592" y="505">Third party</text>
+            <text class="fd-sub" x="40" y="521">telemetry, intelligence, exposure, and controlled action points</text>
+          </g>
+        </svg>
+        <figcaption>Figure 3. Perception starts with existing signals and controls, turns them into security context, and uses a governed harness to coordinate agents in playbooks. Results become context for the next investigation, validation, or remediation cycle.</figcaption>
+      </figure>
+
+      <p>The specialized agents are grouped into red, blue, and green roles. Red agents validate exposure before an attacker reaches it. Blue agents support investigation, triage, threat intelligence, and detection. Green agents reduce risk through mitigation and remediation. A finding can move between these roles without asking each team to rebuild the same context from the beginning. Perception does not replace Defender or Sentinel. It provides a governed way to use their evidence and controls in one workflow.</p>
 
       <figure class="diagram presentation-frame">
         <img src="perception-agents-ignite.png" loading="lazy" alt="Microsoft Ignite presentation slide introducing the red, blue, and green agent roles in Microsoft Perception.">
         <figcaption>Microsoft's red, blue, and green agent model as presented during <a href="https://ignite.microsoft.com/en-US/sessions/1787856622200001ENO2-1791588069949001CZuI?source=sessions">Project Perception Roadmap: New Capabilities, Use Cases &amp; What's Next</a> at Microsoft Ignite 2026. Screenshot from the official session recording.</figcaption>
       </figure>
 
-      <p>In the Ignite session, Hari Pulapaka described the idea as giving every analyst a team of agents. I think that is a useful way to frame it. Perception is not there to replace the security team. It is there to carry the continuous work that does not scale through people alone, while leaving the objective, approval boundaries, and consequential decisions with humans.</p>
+      <p>The Web App Pen Test Agent is a good example of why the governance layer is required. The target must be approved and ownership validated before testing begins. The team can review the plan, define the scope, and keep consequential actions behind an approval step. Perception agents also use identities that can be governed through Agent 365. Their sessions are logged and can be reviewed. An agent can be blocked or disabled if needed.</p>
 
-      <p>That human control is not a small detail. Offensive agents are useful because they are persistent and adaptable. A defensive agent with broad, unchecked authority would create its own risk. Perception agents have identities that are visible through Agent 365, use role-based access control, and log their work so sessions can be reviewed and audited. Agents can be blocked or disabled. Critical actions remain subject to human approval.</p>
+      <p>Perception also exposes APIs and Model Context Protocol, or MCP. This allows a playbook to start from an existing SIEM, SOAR, IT service-management process, or custom workflow. The session evidence can then return to the tools the team already uses. Customers do not need to replace their operating model before they can begin using agentic workflows.</p>
 
-      <p>The red-team controls are also worth calling out. A target must be approved and ownership validated before the Web App Pen Test Agent can test it. The team can review the test plan before execution, and authenticated testing can be configured for the approved application. These controls are not glamorous, but they are what separate a useful security agent from an uncontrolled offensive tool.</p>
+      <h2>How this maps to the CSA recommendations</h2>
 
-      <h2>Responding to an AOF with a defensive loop</h2>
+      <p>The Cloud Security Alliance paper on AOFs makes several recommendations for defenders. Perception supports some of them directly and contributes to others as part of the wider Microsoft security platform. I would not treat any single product as the full answer.</p>
 
-      <p>There is a direct connection between the way ARTEX works and the way Perception is being built.</p>
+      <h3>Reduce exposure and validate the defenses</h3>
+      <p>CSA recommends shrinking the attack surface and using offensive testing to confirm which weaknesses are real. Defender Exposure Management helps identify the paths that matter. A red agent such as the Web App Pen Test Agent can test an approved application, while green agents can help prioritize and coordinate the follow-up. This connects discovery, validation, and remediation instead of leaving them in separate backlogs.</p>
 
-      <p>ARTEX keeps a graph of what it discovers, uses agents to pursue goals, evaluates the results, and replans. Perception reasons over security signals and exposure context, assigns work to specialized agents, and uses playbooks to carry findings through investigation and remediation. One loop looks for a path to the objective. The other tries to find, understand, and close that path first.</p>
+      <h3>Use agents across the defensive workflow</h3>
+      <p>CSA argues that agents should do more than summarize alerts. Perception playbooks are designed for this broader workflow. Threat intelligence can become a tenant-aware detection. A validated exposure can become a mitigation and a new detection hypothesis. An investigation can call another agent when it needs deeper identity, endpoint, or cloud context. The analyst reviews the result rather than moving the same evidence manually between tools.</p>
 
-      <p>The answer to an agentic attacker is not to put an AI label on the SOC. It is to shorten the distance between signal and action without removing the controls that make the action safe.</p>
+      <h3>Secure the defensive agents</h3>
+      <p>CSA is also clear that defensive agents can introduce risk. Each agent needs an identity with least privilege. Its targets and tools must be bounded, and its work must be logged and evaluated. Human authority must remain part of the design. In Perception, these controls belong in the harness and in Agent 365 governance. They are not an optional layer added after an agent has been deployed.</p>
 
-      <p>For example, the Threat Intelligence Agent can read external research and extract the behaviors and indicators that matter. The Detection Authoring Agent can turn that information into tenant-aware KQL recommendations, test them against historical data, and show analysts the expected alert volume before deployment. An analyst still reviews and adjusts the recommendation, but much of the repetitive work between reading a report and producing a usable detection can happen in one coordinated flow.</p>
+      <h3>Prepare governance for faster action</h3>
+      <p>CSA recommends defining classes of containment that can be approved in advance because an organization may not have time to request permission for every step during a fast attack. That is an operating-policy decision, not a Perception feature to switch on. Teams still need to decide which actions can run automatically, which require a person, and when business context must override the default. Existing Defender containment and attack-disruption controls can be part of that design.</p>
 
-      <p>The same applies on the proactive side. The Web App Pen Test Agent can validate a real weakness on an approved target. The Risk Reduction Agent can then recommend a targeted mitigation while the application team works on the permanent fix. That is a much tighter loop than adding a scanner result to a backlog and hoping it is prioritized before an attacker reaches it.</p>
+      <p>Other CSA recommendations sit outside Perception itself. Deception, honeytokens, rate limiting, bot protection, segmentation, and complete eviction after compromise all remain important. Perception can help connect evidence and coordinate work, but those protections still depend on the broader security architecture and on teams that own the affected systems.</p>
 
-      <p>Perception is also available through APIs and Model Context Protocol, so organizations can start playbooks from existing SIEM, SOAR, or IT service-management workflows and return the session artifacts to the tools their teams already use. This matters because most customers are not starting with an empty security architecture. Agentic defense needs to fit the operating model already in place.</p>
+      <h2>What the defensive loop can look like</h2>
+
+      <p>There is a useful comparison with the way an AOF works. ARTEX keeps what it learns, assigns the next task, and changes direction when a path fails. A defensive playbook can use the same continuous approach for a different purpose: understand the path, test it safely, improve detection, and close it.</p>
+
+      <p>For example, the Threat Intelligence Agent can extract behaviors from new research. The Detection Authoring Agent can prepare tenant-aware KQL, test it against historical data, and show the expected alert volume. An analyst reviews the recommendation before deployment. On the proactive side, the Web App Pen Test Agent can validate a weakness on an approved target. A green agent can then recommend temporary protection while the application team works on a permanent fix.</p>
+
+      <p>People remain in the process, but some of the waiting between steps can be removed. The objective, authority, and business decisions remain with the team.</p>
 
       <h2>What I would focus on now</h2>
 
-      <p>AOFs do not make years of security practice irrelevant. They make the cost of delay much higher.</p>
+      <p>AOFs do not make years of security practice irrelevant, but they make the cost of delay much higher. I would start by reviewing exposed applications and authentication. Secrets and overprivileged identities deserve the same attention because they let the framework move farther once it has access. Strong identity controls and good secret hygiene remain the foundation. The same is true for segmentation and least privilege. The next step is to validate which exposures can really be used and make sure the confirmed risks reach the teams that can fix them.</p>
 
-      <p>I would start with exposure. Internet-facing assets, vulnerable applications, weak authentication, leaked secrets, and unnecessary permissions are still the paths an attacker needs. External attack-surface discovery, vulnerability management, strong identity controls, secret hygiene, segmentation, and least privilege remain the foundation.</p>
+      <p>I would also look for the behavior of the operating model rather than wait for a perfect ARTEX signature. Rapid retries, parallel activity, and quick movement between attack stages deserve attention. Deception and honeytokens can reveal automated exploration. Rate limiting, bot protection, and attack disruption can slow or stop the loop.</p>
 
-      <p>I would also look at behavior rather than wait for a perfect ARTEX signature. Rapid retries, unusual bursts, parallel activity, quick movement between attack stages, and renewed attempts after containment deserve attention. Rate limiting, bot protection, deception, honeytokens, and automatic attack disruption can all increase the cost of the agent's loop or stop it before a person can respond.</p>
+      <p>Finally, I would measure the defensive handoffs. How long does it take to turn new threat research into a detection? How long does a confirmed exposure wait for mitigation? Which containment actions already have approval, and which ones will stop at a queue during an active incident? Those answers will show where agentic workflows can help and where policy or ownership must change first.</p>
 
-      <p>The defensive workflow deserves the same scrutiny. How long does it take to move from a new threat report to a detection? From a confirmed exposure to a mitigation? From a compromised identity to containment across endpoints and cloud resources? Those handoffs are where an AOF can create distance.</p>
+      <p>There is still a lot to learn here, and Perception will continue to evolve. At Ignite, we also discussed capabilities that remain on the roadmap. These include deeper enterprise authentication for red-team testing, more automated code fixes, dedicated red-team roles and broader connector coverage.</p>
 
-      <p>There is still a lot to learn here, and Perception will continue to evolve. Some capabilities discussed at Ignite, including deeper enterprise authentication for red-team testing, more automated code fixes, dedicated red-team roles, and broader connector coverage, were presented as roadmap items rather than features customers should assume are available today.</p>
-
-      <p>But the direction is clear. Attackers are beginning to use agents to remove the pauses from their work. Defenders will need to do the same, without giving up identity, scope, auditability, or human authority.</p>
-
-      <p>The techniques may be familiar. The speed, persistence, and volume are not. That is the part of ARTEX, and AOFs more broadly, that I think security teams need to prepare for now.</p>
+      <p>Attackers are already using agents to keep working through failures and to explore several paths at once. Our response has to connect the controls we already trust with workflows that can keep up. Perception is an important part of that work. It helps when the agents are grounded in the environment, given clear boundaries and connected to people who remain accountable for the result.</p>
 
       <section class="sources" aria-labelledby="sources-heading">
         <h2 id="sources-heading">Sources</h2>
@@ -733,8 +812,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
           <li><a href="https://github.com/BaaRai/ARTEX">ARTEX community continuation on GitHub</a></li>
           <li><a href="https://cloudsecurityalliance.org/artifacts/aof">The Third Wave: ARTEX and Agentic Offensive Frameworks</a></li>
           <li><a href="https://techcommunity.microsoft.com/blog/perception-blog/whats-new-with-microsoft-perception-at-ignite-2026/4571834">What's new with Microsoft Perception at Ignite 2026</a></li>
+          <li><a href="https://www.microsoft.com/en-us/security/business/microsoft-perception-agentic-system">Microsoft Perception</a></li>
           <li><a href="https://www.microsoft.com/en-us/security/blog/2026/10/19/agents-are-your-newest-insiders-security-must-move-at-their-speed/">Agents are your newest insiders. Security must move at their speed.</a></li>
           <li><a href="https://ignite.microsoft.com/en-US/sessions/1787856622200001ENO2-1791588069949001CZuI?source=sessions">Project Perception Roadmap: New Capabilities, Use Cases &amp; What's Next</a></li>
+          <li><a href="https://ignite.microsoft.com/en-US/sessions/1787856621370001E15q-1791588156528001CqcQ">Project Perception: How Agentic Security Works</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-mcp">Use Microsoft Perception with Model Context Protocol</a></li>
         </ul>
       </section>
     </div>
