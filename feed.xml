@@ -5,8 +5,15 @@
 <link>https://contosec.com/</link>
 <description>A working journal on cybersecurity. Practitioner notes on Microsoft Entra, AI agents, and Defender.</description>
 <language>en</language>
-<lastBuildDate>Sun, 06 Sep 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
 <atom:link href="https://contosec.com/feed.xml" rel="self" type="application/rss+xml" />
+<item>
+<title>When offensive security becomes agentic</title>
+<link>https://contosec.com/articles/aof-artex-perception/</link>
+<guid isPermaLink="true">https://contosec.com/articles/aof-artex-perception/</guid>
+<pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+<description>Agentic Offensive Frameworks can explore familiar weaknesses at machine speed. Here’s what ARTEX illustrates, how Microsoft Perception fits, and what defenders can do.</description>
+</item>
 <item>
 <title>RedTide: Automated Attack Simulations for Endpoint Security Validation</title>
 <link>https://contosec.com/projects/red-tide/</link>
