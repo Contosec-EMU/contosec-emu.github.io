@@ -498,7 +498,20 @@ html[data-theme="dark"] .agent-loop-figure img.agent-loop-dark { display: block;
   line-height: 1.45;
   text-align: center;
 }
-.velocity-gap-scroll { overflow-x: auto; }
+.velocity-gap-figure {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.velocity-gap-scroll {
+  overflow-x: auto;
+  padding: 28px 22px 18px;
+  background: var(--bg-sunk);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+}
 .velocity-gap-diagram {
   display: block;
   width: 100%;
@@ -870,6 +883,7 @@ html[data-theme="dark"] .agent-loop-figure img.agent-loop-dark { display: block;
   .article h2 { margin-top: 40px; font-size: 23px; }
   .article p, .article li { font-size: 16px; }
   .flow-diagram { padding: 18px 12px 14px; }
+  .velocity-gap-figure { padding: 0; }
   .flow-diagram figcaption { font-size: 14px; }
   .aof-system { padding: 14px; }
   .aof-forward-flow {
