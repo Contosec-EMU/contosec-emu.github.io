@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Carlos Suarez">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1815" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Contosec RSS" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<title>Electrons, chips, and math: how quantum and AI put encryption at risk</title>
+<meta name="description" content="Quantum computers and AI are both putting pressure on the math that keeps our online lives private. A simple look at how that math works, what happened in the last few weeks, and why the move to post-quantum cryptography can&#x27;t wait.">
+<meta property="og:title" content="Electrons, chips, and math: how quantum and AI put encryption at risk">
+<meta property="og:description" content="Quantum computers and AI are both putting pressure on the math that keeps our online lives private. A simple look at how that math works, what happened in the last few weeks, and why the move to post-quantum cryptography can&#x27;t wait.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<script>
+  (function () {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+
+<style>
+:root {
+  --bg: #f7f4ee;
+  --bg-elev: oklch(0.965 0.006 80);
+  --bg-sunk: oklch(0.945 0.007 80);
+  --ink: oklch(0.20 0.012 70);
+  --ink-soft: oklch(0.32 0.012 70);
+  --muted: oklch(0.46 0.012 70);
+  --hairline: oklch(0.88 0.008 70);
+  --accent: oklch(0.55 0.18 245);
+  --accent-soft: oklch(0.55 0.18 245 / 0.12);
+  --focus: oklch(0.55 0.18 245 / 0.45);
+  --font: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --bg: #1a1815;
+    --bg-elev: oklch(0.20 0.012 70);
+    --bg-sunk: oklch(0.13 0.012 70);
+    --ink: oklch(0.94 0.008 80);
+    --ink-soft: oklch(0.84 0.008 80);
+    --muted: oklch(0.66 0.012 70);
+    --hairline: oklch(0.28 0.012 70);
+    --accent: oklch(0.75 0.15 235);
+    --accent-soft: oklch(0.75 0.15 235 / 0.15);
+    --focus: oklch(0.75 0.15 235 / 0.55);
+  }
+}
+html[data-theme="dark"] {
+  --bg: #1a1815;
+  --bg-elev: oklch(0.20 0.012 70);
+  --bg-sunk: oklch(0.13 0.012 70);
+  --ink: oklch(0.94 0.008 80);
+  --ink-soft: oklch(0.84 0.008 80);
+  --muted: oklch(0.66 0.012 70);
+  --hairline: oklch(0.28 0.012 70);
+  --accent: oklch(0.75 0.15 235);
+  --accent-soft: oklch(0.75 0.15 235 / 0.15);
+  --focus: oklch(0.75 0.15 235 / 0.55);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  text-decoration: none;
+}
+.skip-link:focus { left: 16px; }
+.shell { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 0 0;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.wordmark::after {
+  width: 8px;
+  height: 14px;
+  background: var(--accent);
+  content: '';
+  transform: translateY(2px);
+}
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  margin-right: 12px;
+  font-size: 12px;
+}
+.primary-nav a { color: var(--muted); text-decoration: none; }
+.primary-nav a:hover { color: var(--accent); }
+.theme-toggle {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 240ms var(--ease-out), border-color 240ms var(--ease-out), background 240ms var(--ease-out);
+}
+.theme-toggle:hover { border-color: var(--muted); background: var(--bg-elev); color: var(--ink); }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+  html:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+}
+
+.article-header {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 0 36px;
+  border-bottom: 1px solid var(--hairline);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.eyebrow a { color: var(--muted); text-decoration: none; }
+.eyebrow a:hover { color: var(--accent); }
+.crumb-sep { opacity: 0.5; }
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.article-meta .tag {
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.article-meta .sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.5;
+}
+.article-title {
+  margin-bottom: 18px;
+  color: var(--ink);
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.article-dek {
+  max-width: 60ch;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.8vw, 19px);
+  font-style: italic;
+  line-height: 1.5;
+}
+.article-byline { color: var(--muted); font-size: 13px; }
+.article-byline a {
+  color: inherit;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 3px;
+}
+.article-byline a:hover { color: var(--accent); }
+
+.article {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 0 64px;
+}
+.disclaimer {
+  margin-bottom: 30px;
+  padding: 15px 18px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--bg-elev);
+}
+.disclaimer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.article h2 {
+  margin: 48px 0 16px;
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.article h3 {
+  margin: 30px 0 8px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.article p, .article li {
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.72;
+}
+.article p { max-width: 64ch; margin-bottom: 22px; }
+.article ul {
+  max-width: 64ch;
+  margin: 0 0 22px 22px;
+}
+.article li { margin-bottom: 8px; }
+.article a {
+  padding-bottom: 1px;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.article a:hover { opacity: 0.75; }
+.article strong { color: var(--ink); font-weight: 600; }
+.policy-table-wrap {
+  max-width: 760px;
+  margin: 0 0 28px;
+  overflow-x: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+}
+.article .policy-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+.policy-table th, .policy-table td {
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+.policy-table th {
+  background: var(--bg-elev);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.policy-table td {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.policy-table td:first-child {
+  width: 30%;
+  color: var(--ink);
+  font-weight: 600;
+}
+.policy-table tr:last-child td { border-bottom: 0; }
+
+.flow-diagram {
+  --fd-card-bg: var(--bg-elev);
+  --fd-card-border: var(--hairline);
+  --fd-text: var(--ink);
+  --fd-text-soft: var(--ink-soft);
+  --fd-muted: var(--muted);
+  --fd-line: var(--muted);
+  --fd-accent: var(--accent);
+  --fd-accent-soft: var(--accent-soft);
+  --fd-danger: oklch(0.54 0.18 25);
+  --fd-danger-soft: oklch(0.54 0.18 25 / 0.1);
+  --fd-zone-bg: color-mix(in oklch, var(--accent) 10%, var(--bg-elev));
+  margin: 28px 0 36px;
+  padding: 28px 22px 18px;
+  background: var(--bg-sunk);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: var(--font);
+}
+.flow-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 720px;
+  margin: 0 auto;
+  font-family: var(--font);
+}
+.flow-diagram img.agent-loop-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 900px;
+  margin: 0 auto;
+}
+@media (max-width: 600px) {
+  .flow-diagram .agent-loop-scroll { overflow-x: auto; }
+  .flow-diagram img.agent-loop-svg { width: 1200px; max-width: none; }
+}
+.agent-loop-figure {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.agent-loop-figure img.agent-loop-svg {
+  width: 100%;
+  max-width: 760px;
+}
+@media (max-width: 600px) {
+  .agent-loop-figure img.agent-loop-svg {
+    width: 1200px;
+    max-width: none;
+  }
+}
+.perception-architecture-figure img.agent-loop-svg { max-width: 712px; }
+@media (max-width: 600px) {
+  .perception-architecture-figure img.agent-loop-svg {
+    width: 712px;
+    max-width: none;
+  }
+}
+.agent-loop-figure img.agent-loop-dark { display: none; }
+html[data-theme="dark"] .agent-loop-figure img.agent-loop-light { display: none; }
+html[data-theme="dark"] .agent-loop-figure img.agent-loop-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .agent-loop-figure img.agent-loop-light { display: none; }
+  html:not([data-theme="light"]) .agent-loop-figure img.agent-loop-dark { display: block; }
+}
+.flow-diagram figcaption {
+  max-width: 60ch;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.55;
+  text-align: center;
+}
+.architecture-flow,
+.governed-workflow { max-width: 760px; margin: 0 auto; }
+.aof-diagram { max-width: 760px; margin: 0 auto; }
+.diagram-card {
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--fd-card-border);
+  border-radius: 8px;
+  background: var(--fd-card-bg);
+}
+.diagram-card--accent {
+  border-color: color-mix(in oklch, var(--fd-accent) 45%, var(--fd-card-border));
+  background: var(--fd-accent-soft);
+}
+.diagram-card--danger {
+  border-color: color-mix(in oklch, var(--fd-danger) 55%, var(--fd-card-border));
+  background: var(--fd-danger-soft);
+}
+.diagram-kicker {
+  margin-bottom: 7px;
+  color: var(--fd-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.diagram-heading {
+  color: var(--fd-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.diagram-copy {
+  margin-top: 5px;
+  color: var(--fd-text-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.article .flow-diagram p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.aof-system {
+  margin-top: 12px;
+  padding: 20px;
+  border: 1px solid var(--fd-accent);
+  border-radius: 10px;
+  background: var(--fd-zone-bg);
+}
+.aof-system > .diagram-kicker { color: var(--fd-accent); }
+.aof-forward-flow,
+.aof-feedback-flow {
+  display: grid;
+  align-items: stretch;
+  gap: 12px;
+}
+.aof-forward-flow {
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1.15fr) 24px minmax(0, 1fr);
+  margin-top: 14px;
+}
+.aof-forward-flow .diagram-card { display: flex; flex-direction: column; justify-content: center; }
+.aof-forward-flow .diagram-copy { margin-top: 5px; }
+.aof-forward-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--fd-accent);
+  font-size: 22px;
+  font-weight: 600;
+}
+.aof-results-label {
+  margin: 12px 0 8px;
+  color: var(--fd-danger);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+.aof-feedback-flow {
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1.25fr);
+  align-items: center;
+}
+.aof-feedback-arrow {
+  color: var(--fd-accent);
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+}
+.aof-loopback {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-top: 1px dashed var(--fd-accent);
+  color: var(--fd-accent);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+.velocity-gap-figure {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.velocity-gap-scroll {
+  overflow-x: auto;
+  padding: 28px 22px 18px;
+  background: var(--bg-sunk);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+}
+.velocity-gap-diagram {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  margin: 0 auto;
+  font-family: var(--font);
+}
+.velocity-gap-diagram .diagram-title {
+  fill: var(--fd-text);
+  font-size: 19px;
+  font-weight: 700;
+}
+.velocity-gap-diagram .lane-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.velocity-gap-diagram .attacker-label { fill: var(--fd-danger); }
+.velocity-gap-diagram .defender-label { fill: var(--fd-accent); }
+.velocity-gap-diagram .lane-arrow {
+  fill: none;
+  stroke-width: 2;
+}
+.velocity-gap-diagram .attacker-arrow { stroke: var(--fd-danger); }
+.velocity-gap-diagram .defender-arrow { stroke: var(--fd-accent); }
+.velocity-gap-diagram .stage-node {
+  stroke-width: 1.5;
+}
+.velocity-gap-diagram .attacker-stage {
+  fill: #fff4f2;
+  stroke: #c94f4f;
+}
+.velocity-gap-diagram .defender-stage {
+  fill: #edf4ff;
+  stroke: #2f6feb;
+}
+.velocity-gap-diagram .stage-label {
+  fill: #25211d;
+  font-size: 10px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.velocity-gap-diagram .stage-label--small { font-size: 9px; }
+.velocity-gap-diagram .stage-label--tiny { font-size: 8px; }
+.velocity-gap-diagram .pause-marker {
+  fill: var(--fd-card-bg);
+  stroke: var(--fd-card-border);
+  stroke-width: 1;
+}
+.velocity-gap-diagram .pause-label,
+.velocity-gap-diagram .diagram-note {
+  fill: var(--fd-muted);
+  font-size: 12px;
+}
+.velocity-gap-diagram .pause-label { font-size: 9px; text-anchor: middle; }
+.velocity-gap-diagram .feedback-note { font-style: italic; text-anchor: middle; }
+.velocity-gap-diagram .diagram-note { font-style: italic; text-anchor: middle; }
+@media (max-width: 600px) {
+  .velocity-gap-diagram { width: 760px; max-width: none; }
+}
+.diagram-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 40px;
+  padding: 5px 0;
+}
+.diagram-connector::before {
+  width: 2px;
+  height: 12px;
+  background: var(--fd-accent);
+  content: "";
+}
+.diagram-connector::after {
+  width: 0;
+  height: 0;
+  border-top: 6px solid var(--fd-accent);
+  border-right: 5px solid transparent;
+  border-left: 5px solid transparent;
+  content: "";
+}
+.diagram-connector-label {
+  color: var(--fd-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+.diagram-connector--action::before {
+  background: repeating-linear-gradient(to bottom, var(--fd-accent) 0 4px, transparent 4px 7px);
+}
+.diagram-connector--action::after {
+  border-top-color: var(--fd-accent);
+}
+.diagram-connector--action .diagram-connector-label { color: var(--fd-accent); }
+.architecture-layer,
+.workflow-step,
+.workflow-outcome {
+  padding: 16px 18px;
+  border: 1px solid var(--fd-card-border);
+  border-radius: 8px;
+  background: var(--fd-card-bg);
+}
+.architecture-layer--accent,
+.workflow-step--accent,
+.workflow-outcome--accent {
+  border-color: color-mix(in oklch, var(--fd-accent) 45%, var(--fd-card-border));
+  background: var(--fd-accent-soft);
+}
+.architecture-sources,
+.architecture-roles,
+.architecture-harness,
+.workflow-steps,
+.workflow-outcomes {
+  display: grid;
+  gap: 12px;
+}
+.architecture-sources { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+.architecture-source {
+  padding: 9px 10px;
+  border: 1px solid var(--fd-card-border);
+  border-radius: 6px;
+  color: var(--fd-text);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.architecture-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+.architecture-role {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--fd-card-border);
+  border-top: 3px solid var(--fd-muted);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.architecture-role--red { border-top-color: oklch(0.54 0.18 25); }
+.architecture-role--blue { border-top-color: oklch(0.55 0.18 245); }
+.architecture-role--green { border-top-color: oklch(0.52 0.13 150); }
+.architecture-role .diagram-heading { font-size: 16px; }
+.architecture-role .diagram-copy { font-size: 14px; }
+.architecture-harness { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; }
+.architecture-harness > div {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--bg);
+}
+.architecture-harness .diagram-heading { font-size: 16px; }
+.architecture-harness .diagram-copy { font-size: 14px; }
+.architecture-governed {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px dashed var(--fd-accent);
+  border-radius: 9px;
+  background: color-mix(in oklch, var(--fd-accent) 4%, var(--bg-elev));
+}
+.architecture-governance {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--fd-accent);
+  border-radius: 4px;
+  background: var(--fd-accent-soft);
+  color: var(--fd-accent);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.architecture-governed .architecture-layer { background: var(--fd-card-bg); }
+.architecture-roles-note {
+  margin-top: 10px;
+  color: var(--fd-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.architecture-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.architecture-action {
+  padding: 10px 12px;
+  border: 1px solid var(--fd-card-border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fd-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+.architecture-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 12px;
+  color: var(--fd-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.architecture-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.legend-line {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  border-top: 2px solid var(--fd-accent);
+}
+.legend-line--dashed { border-top-style: dashed; }
+.workflow-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.workflow-steps li { position: relative; min-width: 0; }
+.workflow-steps li:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -17px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--fd-accent);
+  border-right: 2px solid var(--fd-accent);
+  content: "";
+  transform: translateY(-50%) rotate(45deg);
+}
+.workflow-step { height: 100%; }
+.workflow-step .diagram-kicker { color: var(--fd-accent); }
+.workflow-decision {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 12px;
+  color: var(--fd-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.workflow-decision::before,
+.workflow-decision::after {
+  height: 1px;
+  flex: 1;
+  background: var(--fd-card-border);
+  content: "";
+}
+.workflow-branch {
+  position: relative;
+  height: 24px;
+}
+.workflow-branch::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 12px;
+  border-left: 1px solid var(--fd-accent);
+  content: "";
+}
+.workflow-branch::after {
+  position: absolute;
+  top: 12px;
+  right: 25%;
+  left: 25%;
+  border-top: 1px solid var(--fd-accent);
+  content: "";
+}
+.workflow-branch span {
+  position: absolute;
+  top: 12px;
+  height: 9px;
+  border-left: 1px solid var(--fd-accent);
+}
+.workflow-branch span:first-child { left: 25%; }
+.workflow-branch span:last-child { right: 25%; }
+.workflow-branch span::after {
+  position: absolute;
+  bottom: -1px;
+  left: -4px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid var(--fd-accent);
+  border-right: 3px solid transparent;
+  border-left: 3px solid transparent;
+  content: "";
+}
+.workflow-outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.workflow-governance {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--fd-accent);
+  border-radius: 4px;
+  background: var(--fd-card-bg);
+}
+.workflow-governance .diagram-copy { margin-top: 2px; }
+.workflow-guarded {
+  padding: 14px;
+  border: 1px dashed var(--fd-accent);
+  border-radius: 9px;
+  background: color-mix(in oklch, var(--fd-accent) 4%, var(--bg-elev));
+}
+.diagram {
+  margin: 28px 0 36px;
+}
+.diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.diagram figcaption {
+  max-width: 760px;
+  margin: 10px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+.presentation-frame img {
+  max-width: 760px;
+  margin: 0 auto;
+  border: 1px solid var(--hairline);
+}
+.presentation-frame {
+  padding: 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+}
+.presentation-frame .source-artwork-note {
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+.presentation-frame img { cursor: zoom-in; }
+.presentation-frame a { display: block; }
+.presentation-frame figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+.presentation-frame figcaption a {
+  color: inherit;
+}
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0 36px;
+  border-top: 1px solid var(--hairline);
+  color: var(--muted);
+  font-size: 12px;
+}
+.site-footer a { color: var(--muted); text-decoration: none; }
+.site-footer a:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .shell { padding: 0 20px; }
+  .masthead { gap: 12px; }
+  .primary-nav { display: none; }
+  .article-header { padding-top: 40px; }
+  .article { padding-top: 32px; }
+  .article h2 { margin-top: 40px; font-size: 23px; }
+  .article p, .article li { font-size: 16px; }
+  .flow-diagram { padding: 18px 12px 14px; }
+  .velocity-gap-figure { padding: 0; }
+  .flow-diagram figcaption { font-size: 14px; }
+  .aof-system { padding: 14px; }
+  .aof-forward-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .aof-forward-arrow {
+    min-height: 24px;
+    transform: rotate(90deg);
+  }
+  .aof-results-label { text-align: center; }
+  .aof-feedback-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .aof-feedback-flow > :first-child { order: 3; }
+  .aof-feedback-flow > :nth-child(2) { order: 2; }
+  .aof-feedback-flow > :last-child { order: 1; }
+  .aof-feedback-arrow { min-height: 24px; transform: rotate(-90deg); }
+  .architecture-sources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .architecture-roles,
+  .architecture-harness,
+  .architecture-actions,
+  .workflow-steps,
+  .workflow-outcomes { grid-template-columns: 1fr; }
+  .architecture-governed { padding: 10px; }
+  .workflow-steps { gap: 18px; }
+  .workflow-branch { display: none; }
+  .workflow-steps li:not(:last-child)::after {
+    top: auto;
+    right: 50%;
+    bottom: -13px;
+    transform: translateX(50%) rotate(135deg);
+  }
+  .architecture-layer,
+  .workflow-step,
+  .workflow-outcome { padding: 14px; }
+  .architecture-legend { justify-content: flex-start; }
+  .diagram { margin-top: 30px; margin-bottom: 36px; }
+  .site-footer { flex-direction: column; }
+}
+@media print {
+  .masthead, .theme-toggle, .site-footer { display: none; }
+  body { background: white; color: black; }
+  .shell { max-width: none; padding: 0; }
+  .article-header, .article { max-width: none; }
+  .diagram, .flow-diagram { break-inside: avoid; }
+}
+.article-figure { max-width: 760px; }
+.article-figure > a { display: block; padding: 0; background: none; }
+</style>
+</head>
+
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-label="Contosec home">contosec</a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/#articles">Articles</a>
+      <a href="/#projects">Projects</a>
+      <a href="/about/">About</a>
+    </nav>
+    <button id="articleTheme" class="theme-toggle" type="button" aria-label="Toggle color theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>
+      </svg>
+    </button>
+  </header>
+
+  <article id="main">
+    <header class="article-header">
+      <div class="eyebrow">
+        <a href="/" aria-label="Contosec home">contosec</a>
+        <span class="crumb-sep">/</span>
+        <span>Articles</span>
+      </div>
+      <div class="article-meta">
+        <time datetime="2026-12-23">Dec 2026</time>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="tag">Cryptography &middot; AI</span>
+      </div>
+      <h1 class="article-title">Electrons, chips, and math: how quantum and AI put encryption at risk</h1>
+      <p class="article-dek">Quantum computers and AI are both putting pressure on the math that keeps our online lives private. A simple look at how that math works, what happened in the last few weeks, and why the move to post-quantum cryptography can't wait.</p>
+      <div class="article-byline">By Carlos Suarez · December 2026 · 23 min read</div>
+    </header>
+
+    <div class="article">
+      <div class="disclaimer"><p>The views and opinions expressed here are my own and do not represent Microsoft. This content is not official Microsoft documentation and is not supported by Microsoft.</p></div>
+
+      <p>The year is almost over, and I'm about to start my vacation. I'll spend the holidays with my family in Spain, but before I go, I wanted to write about two topics that have always fascinated me. One is the physics behind computers, from the tiny switches inside every chip to quantum computers. The other is cryptography, the science of protecting information by turning it into something only the right people can read. Some of you have heard me talk about the first one more than once, and the second was one of my favorite topics when I studied for the CISSP. Lately, both have been in the news a lot, and often in the same story.</p>
+      <p>The loudest one started at the end of November, when reports spread that an AI lab had broken RSA. RSA is one of the main methods that have protected online banking and shopping for decades. Nobody shared a paper, named the lab, or showed any evidence. Still, people repeated it faster than anyone could check it.</p>
+      <p>Something important did happen in those weeks, and the risk is real. But very few of the articles I read explained how any of this works or why it matters. So I want to explain both topics with simple words, the way I would at the dinner table with my family. I hope anyone can follow it, even without a technical background.</p>
+      <p>If you already work in cybersecurity, most of what comes next is not new to you, or at least it shouldn't be. Some parts may even feel a bit boring. I'm not a cryptographer, by any means. This is how I understand it today. If I got something wrong, I'm happy to be corrected.</p>
+      <h2>How a computer does math</h2>
+      <p>Before I get into how computers work, I want to go back to my childhood for a moment. I grew up around radios and antennas. Both my grandfathers, my uncle, and my dad were ham radio operators, people who use radios to talk with others as a hobby. One of my grandfathers lived in Madrid, and the other lived in Ceuta, a small Spanish city on the north coast of Africa. As a child, I was amazed to see and hear them talking to each other on the radio, each one from his own house.</p>
+      <p>My grandpa in Madrid had what we called his radio room, and I loved watching him there. It was full of all kinds of devices and experiments he liked to play with. From there, he talked with people all over the world, not only by voice, but also in Morse code, tapping a small lever with his fingers. He even had a Commodore computer connected to his radio, and he used it to send and receive messages. I was too young to understand what that computer was doing.</p>
+      <p>As the years went by, I studied and built my career in IT, networks, and communications. The more I learned, the more I understood what my grandpa was doing, and how cool it really was. He was doing all this in the late 80s and early 90s. To me, he was a genius. Recently, I've been visiting universities here in the US with my daughter, who is going to study physics. When we walked into one of the physics labs, I felt like I was back in my grandpa's radio room. That's how cool and smart he was.</p>
+      <p>Those memories came back when I started writing this article. Encryption is math, but inside a computer, everything happens with electricity. When I try to picture how that works, I think of my grandpa's lever. Morse code was first used with the old telegraph. Someone at one end tapped a small lever like his, letting current through and stopping it, and someone at the other end listened to the clicks and wrote down the message. On the radio, the lever turned the signal on and off, so people heard beeps instead of clicks, but the idea was the same.</p>
+      <p>A computer works in a surprisingly similar way. Inside every chip there are billions of tiny switches called transistors, and each one does the job of that telegraph lever, letting current through or stopping it. The difference is that nobody's hand is pressing them. Each one is switched by an electrical signal, often coming from other transistors, and this happens billions of times a second. And instead of one operator listening for clicks, other transistors read those signals and pass them along.</p>
+      <p>In the telegraph, a pattern of clicks spelled out letters. In a computer, it's a pattern of signals. When you see the word "hello" on a screen, the computer sees bits. Each bit is one of those signals, and the chip reads it as either 0 or 1, never something in between. There are no tiny zeroes moving through the chip, only signals. Working together, transistors combine those signals so a processor can add, compare, store information, and follow instructions. For an ordinary computer, encryption is simply a very long series of those small steps. Quantum computers are different, and we'll get to them later.</p>
+      <figure class="flow-diagram article-figure"><img src="images/figure-1-lever-to-bits.png" alt="A telegraph lever and a transistor side by side. When current flows, the chip reads 1. When there is no current, it reads 0. Below, the word &quot;hello&quot; as 40 bits, 8 for each letter." loading="lazy" decoding="async"></figure>
+      <p>When my two grandpas talked on the radio, anyone with a radio on the same frequency could listen. Ham radio is open on purpose, and its rules don't allow messages in secret code. Morse code may look like a secret language, but anyone who learns it can read it. Bits are no different. If someone captures the 0s and 1s that spell "hello," they can turn them back into "hello" in an instant. These days, we all use radio every day, often without knowing it. Wi-Fi and our phones send our data through the air as radio waves, and from there it travels through many networks we don't control. To keep a message private, we need to scramble it first.</p>
+      <h2>Encryption and keys</h2>
+      <p>That's what encryption does. It scrambles a message so that only the person it's meant for can unscramble it. You need two things for that. The first is a method, the recipe for how the scrambling works. The second is a key, the secret detail that makes your scramble different from everybody else's.</p>
+      <p>The simplest example is a trick often linked to Julius Caesar. You move every letter of the alphabet three places forward, so "Hello" becomes "Khoor." The method is moving the letters, and the key is the number 3. If I tell you the key, you move each letter back three places and read my message. Anyone who doesn't know the key sees nonsense, at least until they get curious and try every possible shift.</p>
+      <p>Modern cryptography works the same way, just at a much bigger scale. The methods are public, and anyone can read them in published standards. That's on purpose, because a method earns trust only after years of experts trying to break it. All the secrecy is in the key. It's like the lock on your front door. Everyone knows how that kind of lock works, and you can buy the same model at any hardware store. But only the right key opens <em>your</em> door.</p>
+      <p>A digital key is just a very long number, stored as a series of the same 0s and 1s we saw before. When you read about a "256-bit key," it means a key written with 256 of those 0s and 1s, a number 78 digits long. The longer the key, the more possibilities an attacker has to try. In theory, someone could find any key by trying them all. But it would take so long that by the time anyone could read the message, it would no longer matter.</p>
+      <p>To give you an idea of the scale, take a 128-bit key. It's a common size for the fast keys that protect everyday web traffic. Even with a billion computers, each trying a trillion keys every second, it would take around five billion years on average to find the right one. Faster computers don't really change that. For decades, the number of transistors in a chip doubled roughly every two years, a trend known as Moore's law. But adding just one bit to a key doubles the number of possibilities too, so defenders can stay ahead simply by making keys a little longer.</p>
+      <p>There's one problem, though. To use the same key, you and I both need to have it. If I send it to you over the internet, anyone listening gets it too.</p>
+      <h2>How two strangers agree on a secret</h2>
+      <p>Every time you open a secure website, your computer has to agree on a secret key with a server it has never met, while anyone could be listening. It sounds impossible, but there's a beautiful trick for it. Browsers use a stronger version with harder math, but you and I can try the basic idea with a simple clock. First, we agree in public on a starting number, 5, and a clock. It's like a kitchen clock, but with the numbers 1 to 23 around it instead of 1 to 12. It works the same way. On a kitchen clock, 14 hours after midnight, it's 2 o'clock. On our clock, 5 × 5 = 25 also lands on 2. In both cases, we go all the way around once, and then 2 more.</p>
+      <figure class="flow-diagram article-figure"><img src="images/figure-2-clock.png" alt="Two clock faces side by side. A kitchen clock with 12 numbers and our clock with 23 numbers. On both, going once around and then 2 more lands on 2. Below, my six steps on our clock, 5, 2, 10, 4, 20, and finally 8, the number I send in the open." loading="lazy" decoding="async"></figure>
+      <p>Then each of us picks a private number and keeps it secret. I pick 6 and you pick 15. My 6 means I multiply six 5s together, 5 × 5 × 5 × 5 × 5 × 5. To keep the numbers small, I do it one step at a time on the clock. I start at 5. Then 5 × 5 = 25 lands on 2. Then 2 × 5 = 10, and I keep going until I've used all six 5s. I land on 8. You do the same with fifteen 5s and land on 19. We send those results to each other in the open, where anyone can see them.</p>
+      <p>Now I take your 19 and use my secret 6 again. I multiply six 19s together on the clock. You take my 8 and use your secret 15, so you multiply fifteen 8s together. We both land on 2. It's not luck. Your 19 is already fifteen 5s, so my six 19s are 6 × 15 = 90 fives. My 8 is six 5s, so your fifteen 8s are 15 × 6 = 90 fives. We both multiplied the same 90 fives, just in a different order. Now we share a secret number, and neither of us ever sent it.</p>
+      <figure class="flow-diagram article-figure"><img src="images/figure-3-exchange.png" alt="Me on the left, you on the right, and someone listening in the middle. I pick 6 and you pick 15, and only we know them. I send 8 and you send 19 in the open, where the listener sees both. We both land on the shared secret 2, which the listener has to work out backward." loading="lazy" decoding="async"></figure>
+      <p>Someone listening sees the 8 and the 19, but there's no easy way to get from them to the 2. Going forward on the clock is easy, but going backward, from 8 back to my 6, basically means guessing. Of course, with only 23 numbers, anyone could try them all in a minute, so this small version doesn't protect anything.</p>
+      <p>Real systems use the same idea with numbers hundreds of digits long. Going forward still takes a moment. But going backward from a public value to the private choice would keep that same billion computers busy for tens of thousands of years. Mathematicians call this backward puzzle the discrete logarithm problem, and it's what keeps the secret safe.</p>
+      <h2>What happens in your browser</h2>
+      <p>That was the idea with small numbers. In real life, when I type my bank's address and press Enter, my browser has two problems to solve before I can even log in. First, it has to make sure it reached the real bank and not someone pretending to be the bank. Second, it has to agree with the bank on a secret, so nobody in the middle can read what they send each other. To do this, it uses two kinds of cryptography.</p>
+      <p><strong>Asymmetric cryptography</strong>, also called public-key cryptography, uses a pair of keys, one public and one private. The two are linked by math, but you can't work out the private key from the public one, at least not with today's computers.</p>
+      <p>The best-known asymmetric method is RSA. It uses a puzzle similar to our clock. You start with two large prime numbers, which are numbers that can only be divided by 1 and by themselves. Take two small ones, 61 and 53. You can multiply them and get 3,233 in a few seconds. But going back from 3,233 to 61 and 53 takes a lot of trial and error. That backward step is called factoring, and many of us practiced it in school with small numbers. With 2048-bit numbers, which is what "RSA-2048" means, it becomes impractical for any ordinary computer.</p>
+      <p><strong>Symmetric cryptography</strong> uses one shared key to both lock and unlock, like two copies of the same house key. Our letter-shifting example was symmetric too, because the same number 3 locked and unlocked my message. The most common method today is called AES, and it goes much further than shifting letters. It scrambles the data in many rounds, mixing in the key each time, until the result looks like random noise. It's fast and strong, but as we saw, both sides need the same key before they start.</p>
+      <p>Asymmetric cryptography helps the browser solve both of its problems. It starts with the first one, making sure it reached the real bank. The bank sends a digital certificate, which works like a passport for the website. It connects the website's name to a public key. The browser checks that the certificate matches the address I typed and was issued by an organization it trusts.</p>
+      <p>Those organizations are called certificate authorities. Their job is to check that whoever asks for a certificate really controls that website before they issue one. Together, DigiCert, GlobalSign, Sectigo, Let's Encrypt, and Google Trust Services issue most of the certificates on the web. An easy way to picture this is passport control at the airport. Border agents accept a passport because they trust the government that issued it, and your device accepts a certificate because it trusts the authority behind it.</p>
+      <p>And you never had to set any of this up. Every operating system and browser comes with a built-in list of trusted authorities. A small number of programs decide what goes on those lists. They're run by Microsoft for Windows, Apple for its devices, Google for Chrome, and Mozilla for Firefox and most Linux systems. To be on those lists, an authority has to pass independent audits every year and follow strict industry rules.</p>
+      <p>Once the browser trusts the certificate, the bank proves it really owns it. It signs part of the conversation with its private key, which never leaves the bank. The browser checks that signature with the public key from the certificate. Only the real bank could have made that signature, so now the browser knows who it's talking to.</p>
+      <p>At the same time, they agree on a secret, using the same idea as our clock. The browser and the bank each make a new pair of keys, used only for this connection. Each side keeps its private key, like my 6 and your 15, and sends the public one in the open, like my 8 and your 19. With those, both arrive at the same shared secret. They use it to create symmetric keys, and from then on, everything I send and receive (my password, my balance, my transfers) is protected with fast symmetric encryption.</p>
+      <figure class="flow-diagram article-figure"><img src="images/figure-4-bank-handshake.png" alt="My browser on the left and my bank on the right. First, the bank sends its certificate, like a passport, and a signature made with its private key, which never leaves the bank, and my browser checks both. Second, each side keeps a private value, they swap public values, and both arrive at the same shared secret, the same idea as our clock. Third, both sides use the same key, and my password, my balance, and my transfers travel locked with AES." loading="lazy" decoding="async"></figure>
+      <p>The lock, or whatever connection icon your browser shows, means the connection is encrypted and the site's identity was checked. It doesn't promise that the site itself is trustworthy. But it does mean nobody in the middle can read or change what is being sent.</p>
+      <h2>How quantum computers are different</h2>
+      <p>All of this keeps our conversations safe today. Unfortunately, quantum computers could change that one day. To see why, I'll first look a little closer at the transistors I described earlier. Each one has a tiny gate, and under the gate there is a very thin layer that electricity can't cross. When the computer puts a small voltage on the gate, it pulls electrons together just under that layer. They form a narrow path, and current can flow through the transistor. When the voltage goes away, the path disappears. That path, open or closed, is where the 1s and 0s come from.</p>
+      <p>A quantum computer works with qubits, the quantum version of a bit. I'll explain them with a coin instead of the telegraph lever. Toss a coin and watch it spin. While it's in the air, it isn't only heads or tails. At any moment it can be at any angle, a bit more toward heads, a bit more toward tails, or right on its edge, halfway between the two. A qubit is similar. While the computer is working with it, it can be in any mix of 0 and 1. But when we look at the result, the coin lands, and we get only 0 or 1.</p>
+      <p>Honestly, this part is hard to understand, and I'm still learning about it myself. Qubits use the rules of quantum physics, which describe how very small things, like atoms and electrons, behave. At that size, nature does things that seem impossible in our everyday world. For example, an electron can sometimes pass straight through a thin wall that should stop it, something physicists call tunneling. It even happens inside our chips. As transistors got smaller, the layer under the gate became only a few atoms thick, and electrons started leaking through it. For a long time, scientists thought these strange effects only happened with tiny things like electrons. In 2025, three scientists won the Nobel Prize in Physics for showing that a whole electric circuit, big enough to hold in your hand, can behave the same way. Circuits based on that idea are now used as qubits in many of today's quantum computers.</p>
+      <p>I won't go deeper into the physics. Instead, let me use a simple example to show why quantum computers can be so much more powerful than ordinary ones for some problems. Think of a huge maze. An ordinary computer is like a very fast runner inside it. It runs down one corridor, hits a dead end, comes back, and tries the next one. It never gets tired, but it still checks one path at a time, and in a big enough maze, even the fastest runner runs out of time. A quantum computer explores the maze in a different way. With its qubits, it can work on all the corridors at the same time. The quantum rules make the dead ends cancel each other out, and what's left points to the way out.</p>
+      <figure class="flow-diagram article-figure"><img src="images/figure-5-maze.gif" alt="Animation of two copies of the same maze. On the left, an ordinary computer is a runner that checks one path at a time. It backs out of each dead end and keeps searching. On the right, a quantum computer works on all corridors at once. The dead ends fade away, and what&#x27;s left leads to the way out, again and again while the runner is still searching." loading="lazy" decoding="async"></figure>
+      <h2>Which encryption is at risk</h2>
+      <p>RSA and the other asymmetric methods we use today are built on backward puzzles like the ones we saw earlier, factoring and the backward step on our clock. For an ordinary computer, solving one of them is like finding the way out of a huge maze. It would need many thousands of years. A large enough quantum computer could do it in days. We have known this since 1994, when a mathematician showed how a quantum computer could solve these puzzles, long before anyone could build one. In my bank example, these methods are used in the first step, when my browser checks the bank's identity and agrees on a secret with it. AES, the fast encryption that protects the rest of the conversation, is in better shape. A quantum computer could only speed up the guessing, and longer keys are enough to stay ahead. But the AES key comes from the secret agreed in that first step. That means whoever breaks that first step could read everything after it, and even pretend to be the bank.</p>
+      <p>So far, no quantum computer has broken RSA-2048, and today's machines are still far too small. The biggest ones have a little over a thousand qubits. Meanwhile, the number you would need keeps going down. In 2012, the estimate was about a billion qubits. In 2025, a Google researcher estimated that fewer than a million would be enough. That's still a big gap. But the machines keep growing too, so I wouldn't count on it lasting forever.</p>
+      <h2>What happened in the last few weeks</h2>
+      <p>For years, one of the biggest risks we talked about in cybersecurity was a quantum computer large enough to break our encryption. We knew it was real, and the industry was already getting ready to move to new encryption. But that day still felt far away, and we thought we had enough time to finish that move. Then, in just a few days around the end of November, three separate things happened, and a lot of people mixed them into one story. The first was the rumor I mentioned at the start, and no lab, paper, or evidence has appeared since.</p>
+      <p>The second was real research. On November 30, Anthropic published math papers describing a new way a quantum computer could attack lattices, and said one of its own AI models had found it. The papers are not about RSA. Lattices are another kind of math puzzle. You can picture a lattice as a huge grid of points, like the squares on graph paper, but going in hundreds of directions instead of two. They are the math behind some of the new methods that are meant to protect us from quantum computers. The attack only works in theory. To use it against the real ones, you would need a quantum computer far bigger than anything we can build, running for an impossibly long time. In practice, nothing changed, for the old methods or the new ones.</p>
+      <p>The third is the one that worries me. On December 2, the White House and two U.S. security agencies, the NSA and CISA, <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">announced</a> that AI companies had found problems in "some cryptography currently in use." It was not an immediate risk, they said, but they asked companies and government to upgrade quickly. A few days later, OpenAI and Anthropic explained that their researchers had found these weaknesses while testing new AI models. According to them, the weaknesses are in the math itself and have always been there. The new methods are not affected, and none of this has to do with the lattice papers. But they didn't share which methods are affected, how the weaknesses work, or when they found them.</p>
+      <figure class="flow-diagram article-figure"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"><img src="images/nsa-joint-statement-card.png" alt="Joint statement from ONCD, NSA, and CISA on nsa.gov, December 2, 2026, shown with the NSA seal" loading="lazy" decoding="async"></a></figure>
+      <p>Our plan to move to new encryption assumed we had time, until someone built a quantum computer big enough to break it. But these weaknesses were found with AI, not with a quantum computer. If AI can find shortcuts in the math, we may not have as much time as we thought. We don't have the details, but the rush we are seeing now makes me think the problem is bigger than the words used to describe it.</p>
+      <p>Keeping the details private was the right call, because they could help attackers. The labs also say they told the government early and worked with it on what to share and when, and that was right too. What I don't agree with is announcing that the weaknesses exist before our own systems were fixed. It took me back to my CISSP studies, where one of the very first topics is the code of ethics. Its first rule asks us to protect society, the common good, public trust, and the infrastructure. Telling the world about a weakness before protecting the infrastructure doesn't do that.</p>
+      <p>My roots are in Spain, but I'm a proud American too, and I think we gave away an advantage. The labs that found these weaknesses are American, and our government heard about them before anyone else. That should have given us time to move our own critical systems, like banks, hospitals, the power grid, and government networks, to the new methods first, or at least the most critical ones. Once they were protected, the news could go public. Instead, it happened the other way around.</p>
+      <p>Now everyone knows there is a weakness, including nation-state actors. These are hacking groups backed by foreign governments, like China and Iran. They have big budgets, a lot of patience, and a strong interest in reading our secrets. The labs themselves said that American labs are not the only ones doing this research. These groups can now put their own experts and AI to work on the same problem. If they find a weakness, I don't expect them to report it the way our labs did. They are more likely to keep it to themselves and use it quietly. That's a race I don't want my country to run from behind.</p>
+      <h2>Why we can't just wait</h2>
+      <p>The first reason is the risk I just described. Nation-state actors may already be looking for these weaknesses, and we can't wait for someone to break our encryption before we start changing it. The second reason is about data we send today. Someone could be recording my conversation with the bank today. They can't read it, because it's encrypted. So they store it, together with millions of others, and wait. If one day they can undo the key agreement, with a quantum computer, a shortcut found by AI, or both, they can rebuild the shared secret and read everything they recorded.</p>
+      <p>People call this "harvest now, decrypt later." The NSA has said attackers are already collecting encrypted data to unlock once they have the means. For my weekly grocery order, I honestly don't care. But medical records, government secrets, trade secrets, and anything else that has to stay private for ten or twenty years are a different story.</p>
+      <p>I like to think of it as two clocks. One is how long your data needs to stay secret. The other is how long the encryption protecting it will hold. The last few weeks showed us that the second clock may be running faster than we thought. If the first is longer than the second, the time to change it is now.</p>
+      <figure class="flow-diagram article-figure"><img src="images/figure-6-harvest.png" alt="A timeline from today to 20 years. On top, someone records my conversation today, stores it, and reads it later when the encryption breaks, with a quantum computer, AI, or both. Below, two clocks. Clock 1, how long my data must stay secret, runs 20 years for medical records. Clock 2, how long today&#x27;s encryption will hold, fades out at a time nobody knows and may run out sooner than we thought. The part of Clock 1 after the encryption breaks is still secret, but readable." loading="lazy" decoding="async"></figure>
+      <h2>The new encryption methods</h2>
+      <p>The good news is that we have an answer. In August 2024, the U.S. National Institute of Standards and Technology (NIST) <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">published</a> the first post-quantum cryptography standards. These are new methods designed to stay safe even against a large quantum computer. <a href="https://csrc.nist.gov/pubs/fips/203/final">ML-KEM</a> is for agreeing on keys, and <a href="https://csrc.nist.gov/pubs/fips/204/final">ML-DSA</a> and <a href="https://csrc.nist.gov/pubs/fips/205/final">SLH-DSA</a> are for signatures. They're built on different math than RSA. ML-KEM and ML-DSA use lattices, the same kind of math the Anthropic papers studied. SLH-DSA uses hash functions, which turn any piece of data into a short digital fingerprint. As far as we know today, no quantum computer and none of the recent findings make them practical to break.</p>
+      <figure class="flow-diagram article-figure"><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"><img src="images/nist-pqc-standards-preview.png" alt="Preview of the NIST news page from August 13, 2024, NIST Releases First 3 Finalized Post-Quantum Encryption Standards" loading="lazy" decoding="async"></a></figure>
+      <p>For now, many companies are starting with a hybrid approach, using the old method and the new one together, so an attacker would have to break both. Some browsers, including Chrome, already do this in the background. There's also a deadline. After 2030, NIST will start retiring the methods that a quantum computer could break, and after 2035, it won't allow them at all. The last few weeks have pushed many organizations to move well before those dates, and Microsoft, where I work, is one of them. Along with other major technology companies, we publicly supported the call to move faster. On December 18, we also announced that we're moving our target for critical products and services to use hybrid post-quantum cryptography from 2029 to the end of 2027.</p>
+      <h2>What I would do today</h2>
+      <p>It starts with the same boring answer as almost everything else in security. Know what you have. Find out where you use cryptography today, in certificates, VPNs, applications, devices, the libraries inside your own code, and the systems of the partners you connect to. You can't replace what you can't see, and many organizations don't have that full picture yet.</p>
+      <p>Once you have it, start with the data that has to stay secret the longest and the systems that face the internet. Ask your vendors about their post-quantum plans and dates. Choose technology that lets you change algorithms through configuration instead of rewriting applications, because this won't be the last time we have to change the math.</p>
+      <p>If you work with Microsoft technology, these are some of the resources we have shared to help you get started.</p>
+      <ul>
+      <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/">Accelerating the transition to stronger cryptography</a>. Our December 18 announcement. It explains our new target, why AI changed the timeline, and what you can do today. It also explains that we joined the Post-Quantum Cryptography Alliance to help create a standard way to change algorithms with a configuration update, without rewriting applications.</li>
+      <li><a href="https://learn.microsoft.com/en-us/security/saf/foundations/hybrid-cryptography-data-in-transit">Use hybrid cryptography for data in transit</a>. A practical guide on how to plan and turn on hybrid protection in Azure Front Door, Azure App Service, and Windows.</li>
+      <li><a href="https://quantum.microsoft.com/en-us/vision/quantum-cryptography-overview">Microsoft Quantum-safe overview</a>. A simple introduction to the quantum risk and our Quantum Safe Program.</li>
+      </ul>
+      <p>We also announced new tools for early 2027 to help organizations find where cryptography is used across their systems and decide what to fix first. We'll share more about our plan and roadmap in late January. These are the resources I know best, but the steps above apply no matter what technology you use.</p>
+      <p>And if you don't work in tech, your part is simpler than you might think. Keep your phone, your computer, and your browser up to date. That's how most of this new encryption will reach you, without you even noticing.</p>
+      <p>So the next time you see a post saying "AI broke encryption," check it before you share it. Ask yourself which encryption it means and where the news comes from. As of today, nothing we rely on has been publicly broken. But the risk keeps growing. The new methods already exist, and now we need to start using them everywhere.</p>
+      <p>As for me, I'm off to Spain. If anyone at the dinner table asks me about quantum computers and encryption, at least now I have the story ready. Happy holidays, and see you in the new year.</p>
+    </div>
+  </article>
+
+  <footer class="site-footer">
+    <span>&copy; <span id="year"></span> Contosec</span>
+    <span><a href="/feed.xml">RSS</a> &middot; <a href="/about/">About</a></span>
+  </footer>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function () {
+  var button = document.getElementById('articleTheme');
+  var root = document.documentElement;
+  function currentTheme() {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  button.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+})();
+</script>
+</body>
+</html>
